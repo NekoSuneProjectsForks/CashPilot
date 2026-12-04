@@ -28,9 +28,9 @@ Evolving Edge is a city-level CDN: an edge node caches and serves content to nea
 ## Setup
 
 1. Create an operator account at [portal.3dge.app](https://portal.3dge.app) (US residents only).
-2. On the machine, download Evolving Edge's compose file and start it:
-   `curl -fsSL https://cp.3dge.app/docker-compose.yml -o docker-compose.yml && docker compose up -d`
-3. Run `docker compose logs -f edge-node`, open the pairing URL it prints, and approve the device.
+2. On the machine, download Evolving Edge's compose file under its own name and start it:
+   `curl -fsSL https://cp.3dge.app/docker-compose.yml -o evolving-edge-compose.yml && docker compose -f evolving-edge-compose.yml up -d`
+3. Run `docker compose -f evolving-edge-compose.yml logs -f edge-node`, open the pairing URL it prints, and approve the device.
 4. Keep the compose file as it is: its volume, fixed hostname and machine-ID file are the node's identity.
 
 CashPilot does not deploy it: the deploy cannot mount the machine-ID file yet.
