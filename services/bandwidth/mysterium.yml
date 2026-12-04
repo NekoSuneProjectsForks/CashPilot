@@ -456,3 +456,17 @@ rating:
     kind: terms
     source: https://www.mysterium.network/
     checked_on: "2026-11-06"
+
+# Where the provider's own app or extension shows up on a computer
+# (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).
+detect:
+  windows:
+    processes:
+    - myst
+    - MystNodes
+    installed:
+    - ^Mysterium
+    - MystNodes
+  linux:
+    processes:
+    - myst

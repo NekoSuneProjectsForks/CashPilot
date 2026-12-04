@@ -1963,6 +1963,18 @@
     "text": "worker giữ nó ở trạng thái dừng: {reason}.",
     "source": "62e12a3f609c"
   },
+  "app.attn.host_ext_stopped": {
+    "text": "tiện ích mở rộng đã được cài, nhưng không có trình duyệt nào chứa nó đang mở. Hãy mở trình duyệt trên máy đó để chạy lại.",
+    "source": "fdcac7f4cffa"
+  },
+  "app.attn.host_stopped": {
+    "text": "ứng dụng không chạy trên máy tính này. Hãy mở nó trên máy đó để chạy lại.",
+    "source": "3185a45ab29f"
+  },
+  "app.attn.host_unknown": {
+    "text": "máy tính này không xác định được ứng dụng có đang chạy hay không.",
+    "source": "e4a22efe0c05"
+  },
   "app.attn.ignore": {
     "text": "Bỏ qua",
     "source": "fce77c34d3fe"
@@ -4630,6 +4642,14 @@
   "app.row.health_title_uptime": {
     "text": "Sức khỏe {score}/100 · thời gian hoạt động {uptime}% · {restarts} lần khởi động lại · {crashes} lần sập (7 ngày)",
     "source": "6694f5879411"
+  },
+  "app.row.host_app": {
+    "text": "Ứng dụng máy tính",
+    "source": "7102842054a4"
+  },
+  "app.row.host_extension_in": {
+    "text": "Tiện ích trong {browsers}",
+    "source": "525c0f1d6298"
   },
   "app.row.instances": {
     "text": "{n, plural, one {# phiên bản} other {# phiên bản}}",
@@ -8718,6 +8738,10 @@
   "fleet.flag.enrolling_tip": {
     "text": "Worker này đã được cấp khóa riêng nhưng chưa dùng nó, nên khóa dùng chung vẫn còn hiệu lực với nó trong một thời gian ngắn. Cờ này tự biến mất ở tín hiệu hoạt động tiếp theo của worker.",
     "source": "238fd4a49fa3"
+  },
+  "fleet.flag.host_tip": {
+    "text": "Máy tính chạy tác nhân máy chủ CashPilot: nó báo cáo các ứng dụng kiếm tiền và tiện ích trình duyệt được cài ở đó.",
+    "source": "babcba247711"
   },
   "fleet.flag.how_to_fix": {
     "text": "Cách khắc phục",

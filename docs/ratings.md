@@ -123,18 +123,35 @@ What a cited con or pro may rest on:
 | <a href="#teneo">Teneo Protocol</a> | F | 2 of 20 | 6 | <span class="ratings-con" title="The Beacon&#x27;s Fragments pay USDC only as prizes in seasonal draws, so running it does not earn a set amount.">The Beacon's Fragments pay USDC only as prizes in seasonal draws, so running it does not earn a set amount.</span> | 2026-11-27 |
 | <a href="#uprock">Uprock</a> | F | 2 of 20 | 7 | <span class="ratings-con" title="UpRock&#x27;s help centre says withdrawals are UPT tokens to a Solana wallet, with a 250 UPT minimum.">UpRock's help centre says withdrawals are UPT tokens to a Solana wallet, with a 250 UPT minimum.</span> | 2026-11-04 |
 | <a href="#2miners-etc">2Miners ETC</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="The pool charges a 1% fee and holds payouts until your threshold is reached.">The pool charges a 1% fee and holds payouts until your threshold is reached.</span> | 2026-11-25 |
+| <a href="#bless">Bless</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Bless: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Bless: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#dawn">Dawn Internet</a> | F | 1 of 20 | 7 | <span class="ratings-con" title="The extension earns points; no token distribution to node operators had been confirmed by October 2026.">The extension earns points; no token distribution to node operators had been confirmed by October 2026.</span> | 2026-11-04 |
 | <a href="#deeper-network">Deeper Network</a> | F | 1 of 20 | 8 | <span class="ratings-con" title="Mining rewards are in DPR and depend on a credit score that grows slowly or by staking DPR.">Mining rewards are in DPR and depend on a credit score that grows slowly or by staking DPR.</span> | 2026-11-04 |
+| <a href="#depined">DePINed</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run DePINed: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run DePINed: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#despeed">DeSpeed</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run DeSpeed: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run DeSpeed: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#distribute-ai">Distribute.ai</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Distribute.ai: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Distribute.ai: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#functor">Functor Network</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Functor Network: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Functor Network: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#gaea">Gaea</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Gaea: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Gaea: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#gaimin">GAIMIN</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run GAIMIN: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run GAIMIN: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#heisenberg">Heisenberg</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Heisenberg: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Heisenberg: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#herominers-kas">HeroMiners Kaspa</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="The pool charges a 0.9% fee and holds payouts until your threshold is reached.">The pool charges a 0.9% fee and holds payouts until your threshold is reached.</span> | 2026-11-25 |
+| <a href="#hivello">Hivello</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Hivello: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Hivello: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#kaisar">Kaisar</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Kaisar: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Kaisar: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#kryptex-conflux">Kryptex Pool (Conflux)</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="You set up and run the miner outside CashPilot.">You set up and run the miner outside CashPilot.</span> | 2026-12-03 |
 | <a href="#kryptex-nexa">Kryptex Pool (Nexa)</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="You set up and run the miner outside CashPilot.">You set up and run the miner outside CashPilot.</span> | 2026-12-03 |
 | <a href="#kryptex-tari-cuckaroo29">Kryptex Pool (Tari Cuckaroo29)</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="You set up and run the miner outside CashPilot.">You set up and run the miner outside CashPilot.</span> | 2026-12-03 |
+| <a href="#meshchain">MeshChain</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run MeshChain: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run MeshChain: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
+| <a href="#nicehash">NiceHash QuickMiner</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run NiceHash QuickMiner: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run NiceHash QuickMiner: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#nodle">Nodle</a> | F | 1 of 20 | 8 | <span class="ratings-con" title="One reviewer reports about $3 earned over three to four years; others report daily earnings falling sharply.">One reviewer reports about $3 earned over three to four years; others report daily earnings falling sharply.</span> | 2026-11-04 |
+| <a href="#openloop">OpenLoop</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run OpenLoop: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run OpenLoop: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#spide">Spide</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Spide: you use the provider&#x27;s own app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.">CashPilot does not run Spide: you use the provider's own app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.</span> | 2026-11-04 |
+| <a href="#streamr">Streamr</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Streamr: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Streamr: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#theta-edge">Theta Edge Node</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Theta Edge: you use the provider&#x27;s own desktop app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.">CashPilot does not run Theta Edge: you use the provider's own desktop app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.</span> | 2026-11-04 |
 | <a href="#titan">Titan Network</a> | F | 1 of 20 | 8 | <span class="ratings-con" title="Titan&#x27;s own help says a running node does not guarantee earnings: with no task assigned it earns nothing, and rewards are in the TNT token.">Titan's own help says a running node does not guarantee earnings: with no task assigned it earns nothing, and rewards are in the TNT token.</span> | 2026-11-04 |
+| <a href="#toggle">Toggle</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Toggle: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Toggle: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#wipter">Wipter</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Wipter: you use the provider&#x27;s own desktop or phone app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.">CashPilot does not run Wipter: you use the provider's own desktop or phone app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.</span> | 2026-11-13 |
+| <a href="#castarsdk">CastarSDK</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-12-04 |
 | <a href="#kryptex-tari-randomx">Kryptex Pool (Tari RandomX)</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-12-03 |
+| <a href="#packetsdk">PacketSDK</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-12-04 |
 
 </div>
 
@@ -1730,6 +1747,33 @@ What a cited con or pro may rest on:
 
 - None found.
 
+<a id="bless"></a>
+
+### Bless
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Bless](guides/bless.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Bless: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/bless.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
 <a id="dawn"></a>
 
 ### Dawn Internet
@@ -1787,6 +1831,195 @@ What a cited con or pro may rest on:
 
 - None found.
 
+<a id="depined"></a>
+
+### DePINed
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [DePINed](guides/depined.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run DePINed: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/depined.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="despeed"></a>
+
+### DeSpeed
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [DeSpeed](guides/despeed.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run DeSpeed: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/despeed.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="distribute-ai"></a>
+
+### Distribute.ai
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Distribute.ai](guides/distribute-ai.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Distribute.ai: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/compute/distribute-ai.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="functor"></a>
+
+### Functor Network
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Functor Network](guides/functor.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Functor Network: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/functor.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="gaea"></a>
+
+### Gaea
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Gaea](guides/gaea.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Gaea: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/gaea.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="gaimin"></a>
+
+### GAIMIN
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [GAIMIN](guides/gaimin.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run GAIMIN: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/compute/gaimin.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="heisenberg"></a>
+
+### Heisenberg
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Heisenberg](guides/heisenberg.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Heisenberg: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/compute/heisenberg.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
 <a id="herominers-kas"></a>
 
 ### HeroMiners Kaspa
@@ -1809,6 +2042,60 @@ What a cited con or pro may rest on:
 **Cons**
 
 - The pool charges a 0.9% fee and holds payouts until your threshold is reached. [Source](https://kaspa.herominers.com/api/stats), checked 2026-11-25.
+
+**Pros**
+
+- None found.
+
+<a id="hivello"></a>
+
+### Hivello
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Hivello](guides/hivello.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Hivello: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/hivello.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="kaisar"></a>
+
+### Kaisar
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Kaisar](guides/kaisar.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Kaisar: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/kaisar.yml), checked 2026-12-04.
 
 **Pros**
 
@@ -1895,6 +2182,60 @@ What a cited con or pro may rest on:
 
 - None found.
 
+<a id="meshchain"></a>
+
+### MeshChain
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [MeshChain](guides/meshchain.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run MeshChain: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/meshchain.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
+<a id="nicehash"></a>
+
+### NiceHash QuickMiner
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [NiceHash QuickMiner](guides/nicehash.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run NiceHash QuickMiner: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/mining/nicehash.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
 <a id="nodle"></a>
 
 ### Nodle
@@ -1923,6 +2264,33 @@ What a cited con or pro may rest on:
 
 - None found.
 
+<a id="openloop"></a>
+
+### OpenLoop
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [OpenLoop](guides/openloop.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run OpenLoop: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/openloop.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
 <a id="spide"></a>
 
 ### Spide
@@ -1945,6 +2313,33 @@ What a cited con or pro may rest on:
 **Cons**
 
 - CashPilot does not run Spide: you use the provider's own app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers. [Source](https://github.com/GeiserX/CashPilot/blob/main/services/bandwidth/spide.yml), checked 2026-11-04.
+
+**Pros**
+
+- None found.
+
+<a id="streamr"></a>
+
+### Streamr
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Streamr](guides/streamr.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Streamr: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/streamr.yml), checked 2026-12-04.
 
 **Pros**
 
@@ -2005,6 +2400,33 @@ What a cited con or pro may rest on:
 
 - None found.
 
+<a id="toggle"></a>
+
+### Toggle
+
+**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Toggle](guides/toggle.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Fair | Own app or extension, CashPilot cannot deploy or update it |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- CashPilot does not run Toggle: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it. [Source](https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/toggle.yml), checked 2026-12-04.
+
+**Pros**
+
+- None found.
+
 <a id="wipter"></a>
 
 ### Wipter
@@ -2032,6 +2454,33 @@ What a cited con or pro may rest on:
 
 - None found.
 
+<a id="castarsdk"></a>
+
+### CastarSDK
+
+**Grade F**, 0 of 20 points, 10 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [CastarSDK](guides/castarsdk.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Unknown | Runs through a third-party image; the provider's terms were not checked for containers. |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- None found.
+
+**Pros**
+
+- None found.
+
 <a id="kryptex-tari-randomx"></a>
 
 ### Kryptex Pool (Tari RandomX)
@@ -2050,6 +2499,33 @@ What a cited con or pro may rest on:
 | Support | Unknown | The pool links a help centre. We did not test response times. |
 | Earnings realism | Unknown | The pool provides a hashrate calculator. We have no measurements against its estimates. |
 | Longevity | Unknown | The pool is listed as active. We did not check the operator’s financial health. |
+
+**Cons**
+
+- None found.
+
+**Pros**
+
+- None found.
+
+<a id="packetsdk"></a>
+
+### PacketSDK
+
+**Grade F**, 0 of 20 points, 10 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [PacketSDK](guides/packetsdk.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Unknown | Runs through a third-party image; the provider's terms were not checked for containers. |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
 
 **Cons**
 

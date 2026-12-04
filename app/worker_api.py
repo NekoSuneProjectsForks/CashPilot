@@ -835,6 +835,34 @@ def _ui_url_refusal(*, name_host: bool = True) -> str | None:
     )
 
 
+#: CASHPILOT_HOST_DETECT=on: also report the earning apps and browser
+#: extensions on this machine (app/host_detect.py). Off by default, because a
+#: worker in a container only sees its own container.
+HOST_DETECT = os.getenv("CASHPILOT_HOST_DETECT", "off").strip().lower() in ("1", "on", "true", "yes")
+_HOST_SCAN_EVERY = 300.0
+_host_scan: tuple[float, list[dict[str, Any]]] | None = None
+
+
+async def _host_apps() -> list[dict[str, Any]]:
+    """The host scan, at most once every five minutes. Never raises."""
+    global _host_scan
+    if not HOST_DETECT or _catalog_get_services is None:
+        return []
+    now = time.monotonic()
+    if _host_scan is not None and now - _host_scan[0] < _HOST_SCAN_EVERY:
+        return _host_scan[1]
+    try:
+        from app import host_detect
+
+        rules = host_detect.rules_from_catalog(_catalog_get_services())
+        apps = await asyncio.to_thread(host_detect.scan, rules)
+    except Exception as exc:  # noqa: BLE001 - a failed scan is one missing list, not a missed heartbeat
+        logger.warning("Host app scan failed: %s", type(exc).__name__)
+        apps = _host_scan[1] if _host_scan else []
+    _host_scan = (now, apps)
+    return apps
+
+
 async def _send_heartbeat() -> None:
     """Send a single heartbeat to the UI."""
     global _ui_connected, _last_heartbeat, _last_error, _consecutive_auth_failures
@@ -907,6 +935,10 @@ async def _send_heartbeat() -> None:
         "client_id": CLIENT_ID,
         "url": WORKER_URL or f"http://{_get_local_ip()}:{WORKER_PORT}",
         "containers": containers,
+        # Earning apps and browser extensions found on this machine, outside
+        # Docker (app/host_detect.py). Only when the operator turned it on:
+        # inside a container the scan sees the container, not the host.
+        "apps": await _host_apps(),
         "system_info": {
             "os": f"{platform.system()} {platform.release()}",
             "arch": platform.machine(),

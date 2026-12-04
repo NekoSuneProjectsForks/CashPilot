@@ -105,3 +105,18 @@ rating:
     kind: our_experience
     source: https://github.com/GeiserX/CashPilot/blob/main/services/depin/wipter.yml
     checked_on: "2026-11-13"
+
+# Where the provider's own app or extension shows up on a computer
+# (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).
+detect:
+  windows:
+    processes:
+    - Wipter
+    installed:
+    - ^Wipter
+  macos:
+    processes:
+    - Wipter
+  linux:
+    processes:
+    - wipter

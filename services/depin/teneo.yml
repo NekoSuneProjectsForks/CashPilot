@@ -133,3 +133,20 @@ rating:
     kind: terms
     source: https://teneo-protocol.ai/beacon
     checked_on: "2026-11-27"
+
+# Where the provider's own app or extension shows up on a computer
+# (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).
+detect:
+  extensions:
+    chromium:
+    - emcclcoaglgcpoognfiggmhnhgabppkm
+  windows:
+    processes:
+    - Teneo
+    - Teneo Beacon
+    installed:
+    - ^Teneo
+  macos:
+    processes:
+    - Teneo
+    - Teneo Beacon

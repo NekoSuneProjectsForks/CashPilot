@@ -63,6 +63,7 @@ from app import (
     fleet_key,
     gpu,
     health_probe,
+    host_detect,
     i18n,
     image_updates,
     income_export,
@@ -388,6 +389,37 @@ async def _get_all_worker_containers(workers: list[dict[str, Any]] | None = None
                         "_can_command": worker_can_command,
                         "_desktop_report_only": desktop_report_only,
                         "_is_android": False,
+                    }
+                )
+
+        # Earning apps and browser extensions a host agent or a Docker worker
+        # with CASHPILOT_HOST_DETECT found on its computer (app/host_detect.py).
+        # CashPilot did not start them and cannot stop them: they are external.
+        if not is_android:
+            for a in _safe_json(w.get("apps", "[]")):
+                slug = a.get("slug", "") if isinstance(a, dict) else ""
+                if not slug:
+                    continue
+                result.append(
+                    {
+                        "slug": slug,
+                        "name": slug,
+                        "status": _android_app_status(a.get("running")),
+                        "image": "",
+                        "cpu_percent": None,
+                        "memory_mb": None,
+                        "category": "",
+                        "deployed_by": "external",
+                        "instance": 1,
+                        "_node": worker_name,
+                        "_worker_id": w.get("id"),
+                        "_has_docker": False,
+                        "_can_command": False,
+                        "_desktop_report_only": False,
+                        "_is_android": False,
+                        "_is_host_app": True,
+                        "_host_kind": a.get("kind"),
+                        "_host_browsers": a.get("browsers") or [],
                     }
                 )
 
@@ -4481,6 +4513,11 @@ async def api_services_deployed(request: Request) -> list[dict[str, Any]]:
                 # buttons are off.
                 "desktop_report_only": inst.get("_desktop_report_only", False),
                 "is_android": inst.get("_is_android", False),
+                # A desktop app or browser extension found on a computer
+                # (app/host_detect.py): what it is and in which browsers.
+                "is_host_app": inst.get("_is_host_app", False),
+                "host_kind": inst.get("_host_kind"),
+                "host_browsers": inst.get("_host_browsers") or [],
                 # Started outside CashPilot: it has no CashPilot label, so the
                 # container commands cannot target it and the UI must not offer
                 # them.
@@ -14619,7 +14656,9 @@ async def api_worker_heartbeat(request: Request, body: WorkerHeartbeat) -> dict[
         name=body.name,
         url=body.url,
         containers=json.dumps(body.containers),
-        apps=json.dumps(body.apps),
+        # A phone's list is kept as it sends it; anything else's is a host scan,
+        # cut to the fields the dashboard reads (app/host_detect.py).
+        apps=json.dumps(body.apps if _is_phone(body.system_info) else host_detect.sanitize_apps(body.apps)),
         system_info=json.dumps(body.system_info),
         # The row the claim or the key check matched. Only that row is updated:
         # a removed one is not brought back without its key, and a worker
@@ -15030,8 +15069,7 @@ def _parse_worker_json(w: dict[str, Any]) -> None:
     w["containers"] = _safe_json(w.get("containers", "[]"))
     w["apps"] = _safe_json(w.get("apps", "[]"))
     w["system_info"] = _safe_json(w.get("system_info", "{}"), {})
-    is_android = placement.is_android(w["system_info"])
-    if is_android:
+    if placement.reports_apps(w["system_info"]):
         w["container_count"] = len(w["apps"])
         w["running_count"] = sum(1 for a in w["apps"] if a.get("running"))
     else:

@@ -123,3 +123,12 @@ rating:
     kind: user_reports
     source: https://www.trustpilot.com/review/salad.com
     checked_on: "2026-11-04"
+
+# Where the provider's own app or extension shows up on a computer
+# (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).
+detect:
+  windows:
+    processes:
+    - Salad
+    installed:
+    - ^Salad( |$)

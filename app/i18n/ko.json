@@ -1963,6 +1963,18 @@
     "text": "워커가 중지된 상태로 유지하고 있습니다: {reason}.",
     "source": "62e12a3f609c"
   },
+  "app.attn.host_ext_stopped": {
+    "text": "확장 프로그램은 설치되어 있지만 이를 포함한 브라우저가 열려 있지 않습니다. 해당 컴퓨터에서 브라우저를 열어 다시 시작하세요.",
+    "source": "fdcac7f4cffa"
+  },
+  "app.attn.host_stopped": {
+    "text": "이 컴퓨터에서 앱이 실행되고 있지 않습니다. 해당 컴퓨터에서 앱을 열어 다시 시작하세요.",
+    "source": "3185a45ab29f"
+  },
+  "app.attn.host_unknown": {
+    "text": "이 컴퓨터는 앱이 실행 중인지 확인할 수 없었습니다.",
+    "source": "e4a22efe0c05"
+  },
   "app.attn.ignore": {
     "text": "무시",
     "source": "fce77c34d3fe"
@@ -4630,6 +4642,14 @@
   "app.row.health_title_uptime": {
     "text": "헬스 {score}/100 · 가동률 {uptime}% · 다시 시작 {restarts}회 · 비정상 종료 {crashes}회(7일)",
     "source": "6694f5879411"
+  },
+  "app.row.host_app": {
+    "text": "데스크톱 앱",
+    "source": "7102842054a4"
+  },
+  "app.row.host_extension_in": {
+    "text": "{browsers}의 확장 프로그램",
+    "source": "525c0f1d6298"
   },
   "app.row.instances": {
     "text": "{n, plural, other {인스턴스 #개}}",
@@ -8718,6 +8738,10 @@
   "fleet.flag.enrolling_tip": {
     "text": "이 워커는 자신의 키를 발급받았지만 아직 사용하지 않았으므로, 잠시 동안은 공유 키도 계속 작동합니다. 워커의 다음 하트비트 때 자동으로 해제됩니다.",
     "source": "238fd4a49fa3"
+  },
+  "fleet.flag.host_tip": {
+    "text": "CashPilot 호스트 에이전트를 실행하는 컴퓨터: 설치된 수익 앱과 브라우저 확장 프로그램을 보고합니다.",
+    "source": "babcba247711"
   },
   "fleet.flag.how_to_fix": {
     "text": "해결 방법",

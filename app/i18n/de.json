@@ -1963,6 +1963,18 @@
     "text": "der Worker hält ihn gestoppt: {reason}.",
     "source": "62e12a3f609c"
   },
+  "app.attn.host_ext_stopped": {
+    "text": "die Browsererweiterung ist installiert, aber kein Browser mit ihr ist geöffnet. Öffne den Browser auf diesem Computer, um sie wieder zu starten.",
+    "source": "fdcac7f4cffa"
+  },
+  "app.attn.host_stopped": {
+    "text": "die App läuft auf diesem Computer nicht. Öffne sie dort, um sie wieder zu starten.",
+    "source": "3185a45ab29f"
+  },
+  "app.attn.host_unknown": {
+    "text": "dieser Computer konnte nicht feststellen, ob die App läuft.",
+    "source": "e4a22efe0c05"
+  },
   "app.attn.ignore": {
     "text": "Ignorieren",
     "source": "fce77c34d3fe"
@@ -4630,6 +4642,14 @@
   "app.row.health_title_uptime": {
     "text": "Zustand {score}/100 · {uptime} % Verfügbarkeit · {restarts} Neustarts · {crashes} Abstürze (7 T)",
     "source": "6694f5879411"
+  },
+  "app.row.host_app": {
+    "text": "Desktop-App",
+    "source": "7102842054a4"
+  },
+  "app.row.host_extension_in": {
+    "text": "Erweiterung in {browsers}",
+    "source": "525c0f1d6298"
   },
   "app.row.instances": {
     "text": "{n, plural, one {# Instanz} other {# Instanzen}}",
@@ -8718,6 +8738,10 @@
   "fleet.flag.enrolling_tip": {
     "text": "Dieser Worker hat seinen eigenen Schlüssel erhalten, ihn aber noch nicht verwendet, daher funktioniert der gemeinsame Schlüssel für ihn noch eine kurze Zeit. Das erledigt sich beim nächsten Lebenszeichen des Workers von selbst.",
     "source": "238fd4a49fa3"
+  },
+  "fleet.flag.host_tip": {
+    "text": "Ein Computer mit dem CashPilot-Host-Agenten: Er meldet die dort installierten Verdienst-Apps und Browsererweiterungen.",
+    "source": "babcba247711"
   },
   "fleet.flag.how_to_fix": {
     "text": "So behebst du es",

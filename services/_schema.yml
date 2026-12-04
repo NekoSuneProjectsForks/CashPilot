@@ -540,6 +540,24 @@
 
 # platforms: [windows, macos, linux, android, ios, docker, browser_extension]
 
+# detect: (optional) where the provider's own desktop app or browser extension
+#   shows up on a computer, for the host agent (app/host_agent.py) and a worker
+#   with CASHPILOT_HOST_DETECT=on (app/host_detect.py). Read-only: nothing is
+#   started or changed. Only list names and ids you have seen; a guessed one
+#   reports a service that is not there, or misses one that is.
+#     windows:                    same keys under macos: and linux:
+#       processes: ["Honeygain"]  running process names, case-insensitive, no .exe
+#       installed: ["^Honeygain"] regexes against installed program names (the
+#                                 Uninstall registry keys, /Applications, .desktop files)
+#       paths: ['%LOCALAPPDATA%\\Programs\\Honeygain']   files or folders; env vars and globs
+#     extensions:
+#       chromium: ["ilehaonighjijnmpnagapkhpcdbhclfg"]   Chrome Web Store ids (Chrome,
+#                                 Edge, Brave, Opera, Vivaldi, Chromium; every profile)
+#       firefox: ["addon@example.com"]                   add-on ids
+#     android:
+#       packages: ["com.example.app"]   package names, for the Android client
+#   An extension counts as running while a browser that has it enabled is open.
+
 # collector:
 #   type: api | scrape | manual | auto
 #     - auto: earnings accrue/settle automatically; no active collection needed

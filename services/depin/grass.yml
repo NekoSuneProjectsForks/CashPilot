@@ -172,3 +172,18 @@ rating:
     kind: press
     source: https://www.theblock.co/post/323805/grass-becomes-most-distributed-solana-airdrop-as-nearly-1-5-million-addresses-claim-tokens
     checked_on: "2026-11-04"
+
+# Where the provider's own app or extension shows up on a computer
+# (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).
+detect:
+  extensions:
+    chromium:
+    - ilehaonighjijnmpnagapkhpcdbhclfg
+  windows:
+    processes:
+    - Grass
+    installed:
+    - ^Grass( |$)
+  macos:
+    processes:
+    - Grass

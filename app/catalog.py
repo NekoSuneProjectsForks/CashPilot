@@ -24,7 +24,7 @@ from urllib.parse import quote, urlsplit
 
 import yaml
 
-from app import arch, gpu, health_probe, ratings, traffic_stall, wallet_seed
+from app import arch, gpu, health_probe, host_detect, ratings, traffic_stall, wallet_seed
 from app.i18n import t
 
 logger = logging.getLogger(__name__)
@@ -381,6 +381,10 @@ def _validate(data: dict[str, Any], path: Path) -> list[str]:
         errors.append(f"{path.name}: disclosure must be a mapping, not {type(disclosure).__name__}")
 
     errors.extend(_validate_incidents(data, path.name))
+
+    # Where the provider's own app or browser extension shows up on a computer
+    # (app/host_detect.py). A bad block drops the service like any other error.
+    errors.extend(host_detect.validate_detect(data.get("detect"), path.name))
 
     if "rating" in data:
         # The grade is computed from these verdicts (app/ratings.py). The rating

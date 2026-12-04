@@ -785,10 +785,16 @@ CASHPILOT_WORKER_NAME=server-name</code>
       const isLockedOut = Boolean(w.locked_out || w.enrollment === 'incomplete');
       const sysInfo = w.system_info || {};
       const isAndroid = (sysInfo.device_type === 'android' || String(sysInfo.os || '').trim().toLowerCase() === 'android');
-      const items = isAndroid ? (w.apps || []) : (w.containers || []);
+      // A host agent (app/host_agent.py): a computer reporting its earning apps
+      // and browser extensions, with no Docker of its own.
+      const isHost = sysInfo.device_type === 'host';
+      const appsOnly = isAndroid || isHost;
+      const items = appsOnly ? (w.apps || []) : (w.containers || []);
+      // A Docker worker with CASHPILOT_HOST_DETECT also lists what runs beside Docker.
+      const extraApps = appsOnly ? [] : (w.apps || []);
       // Reports in but cannot reach Docker: green dot, nothing managed. A phone
       // or a Desktop sends no docker_available, so only an explicit false counts.
-      const dockerLost = isOnline && !isAndroid && sysInfo.device_type !== 'desktop' && sysInfo.docker_available === false;
+      const dockerLost = isOnline && !appsOnly && sysInfo.device_type !== 'desktop' && sysInfo.docker_available === false;
       const cid = esc(w.client_id || w.id);
       // The currency the rent is read in: the one it was saved with, else the
       // tariff's, else the viewer's display currency. The save stores it with
@@ -796,6 +802,7 @@ CASHPILOT_WORKER_NAME=server-name</code>
       const rentCurrency = w.rent_currency || CP.displayCurrency?.() || 'USD';
       const flags = [
         isAndroid ? flag('plain', '', 'Android') : '',
+        isHost ? flag('plain', esc(t('fleet.flag.host_tip')), esc(String(sysInfo.os || 'Host').split(' ')[0])) : '',
         globalThis.CPSecureVM ? globalThis.CPSecureVM.flag(w, sysInfo) : '',
         sysInfo.device_type === 'desktop'
           ? (w.url
@@ -873,21 +880,21 @@ CASHPILOT_WORKER_NAME=server-name</code>
             </label>
             <button class="btn btn-link power-save-worker" data-client-id="${cid}" ${_isOwner ? '' : 'disabled'}>${t('fleet.row.save')}</button>
           </td>
-          <td class="w-ctr" data-label="${isAndroid ? t('fleet.col.apps') : t('fleet.col.containers')}">${items.length ? (isAndroid ? renderApps(items, isOnline, w.last_heartbeat) : renderContainers(w, isOnline)) : `<span class="muted">${t('fleet.row.none')}</span>`}</td>
+          <td class="w-ctr" data-label="${appsOnly ? t('fleet.col.apps') : t('fleet.col.containers')}">${items.length ? (appsOnly ? renderApps(items, isOnline, w.last_heartbeat) : renderContainers(w, isOnline)) : `<span class="muted">${t('fleet.row.none')}</span>`}${extraApps.length ? renderApps(extraApps, isOnline, w.last_heartbeat) : ''}</td>
           <td class="w-act">
             ${isLockedOut ? `<div class="worker-lockout-hint">${t('fleet.row.locked_out_action')}</div>` : ''}
-            ${_isOwner && isOnline && !isAndroid && (sysInfo.features || []).includes('isolation_check')
+            ${_isOwner && isOnline && !appsOnly && (sysInfo.features || []).includes('isolation_check')
               ? `<button class="btn btn-ghost btn-sm btn-isolation-check" data-worker-id="${w.id}" title="${t('fleet.row.isolation_tip')}">${_isolation[w.id] === 'running' ? t('fleet.row.checking') : t('fleet.row.check_isolation')}</button>`
               : ''}
-            ${_isOwner && !isAndroid && (sysInfo.features || []).includes('activity')
+            ${_isOwner && !appsOnly && (sysInfo.features || []).includes('activity')
               ? `<a class="btn btn-ghost btn-sm" href="/activity" title="${t('fleet.row.activity_tip')}">${t('fleet.row.activity')}</a>`
               : ''}
             ${_isOwner ? `<button class="btn btn-danger btn-sm btn-remove-worker" data-worker-id="${w.id}" data-worker-name="${esc(w.name)}" data-worker-client="${esc(w.client_id || '')}"${sysInfo.device_type === 'desktop' ? ' data-worker-desktop="1"' : ''} title="${t('fleet.row.remove_tip')}">${t('fleet.row.remove')}</button>` : ''}
           </td>
         </tr>
         ${_isolation[w.id] && _isolation[w.id] !== 'running' ? `<tr class="worker-detail"><td colspan="7">${renderIsolation(_isolation[w.id])}</td></tr>` : ''}
-        ${isOnline && !isAndroid ? renderFence(w, sysInfo) : ''}
-        ${!isAndroid && sysInfo.device_type !== 'desktop' ? renderLayers(w, sysInfo, isOnline) : ''}
+        ${isOnline && !appsOnly ? renderFence(w, sysInfo) : ''}
+        ${!appsOnly && sysInfo.device_type !== 'desktop' ? renderLayers(w, sysInfo, isOnline) : ''}
         ${globalThis.CPSecureVM ? globalThis.CPSecureVM.row(w, sysInfo, workers) : ''}
         ${renderMiners(w, sysInfo.miners)}`;
     }

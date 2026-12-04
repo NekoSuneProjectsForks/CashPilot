@@ -53,11 +53,23 @@ def is_desktop(info: dict[str, Any]) -> bool:
     return info.get("device_type") == "desktop"
 
 
+def is_host(info: dict[str, Any]) -> bool:
+    """A CashPilot host agent (app/host_agent.py): a Windows, macOS or Linux
+    computer that reports the earning apps and browser extensions it runs, in
+    ``apps``, and has no Docker of its own to report."""
+    return info.get("device_type") == "host"
+
+
+def reports_apps(info: dict[str, Any]) -> bool:
+    """A worker whose ``apps`` list is its whole inventory: a phone or a host agent."""
+    return is_android(info) or is_host(info)
+
+
 def is_blind(worker: dict[str, Any]) -> bool:
     """A Docker host that cannot read its socket: whatever it does not list may
     still be running there. Phones and Desktops are never blind in this sense."""
     info = system_info(worker)
-    return not is_android(info) and not is_desktop(info) and not info.get("docker_available", False)
+    return not reports_apps(info) and not is_desktop(info) and not info.get("docker_available", False)
 
 
 def can_see_docker(worker: dict[str, Any]) -> bool:
@@ -113,21 +125,25 @@ def reported(workers: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """
     out: list[dict[str, Any]] = []
     for w in workers:
-        android = is_android(system_info(w))
+        info = system_info(w)
+        android = is_android(info)
         online = w.get("status") == "online"
-        if android:
-            for app in _json(w.get("apps"), []):
-                if isinstance(app, dict) and app.get("slug"):
-                    out.append(
-                        {
-                            "slug": app["slug"],
-                            "worker_id": w.get("id"),
-                            "worker": w.get("name") or str(w.get("id")),
-                            "online": online,
-                            "android": True,
-                            "status": _android_status(app.get("running")),
-                        }
-                    )
+        # A phone's apps, a host agent's apps and extensions, and the apps a
+        # Docker worker with CASHPILOT_HOST_DETECT found beside its containers.
+        for app in _json(w.get("apps"), []):
+            if isinstance(app, dict) and app.get("slug"):
+                out.append(
+                    {
+                        "slug": app["slug"],
+                        "worker_id": w.get("id"),
+                        "worker": w.get("name") or str(w.get("id")),
+                        "online": online,
+                        "android": android,
+                        "host_app": not android,
+                        "status": _android_status(app.get("running")),
+                    }
+                )
+        if reports_apps(info):
             continue
         for c in _json(w.get("containers"), []):
             if isinstance(c, dict) and c.get("slug") and c.get("status") != "missing":
@@ -222,7 +238,7 @@ def assess_missing(
     offline_since = [
         _sqlite_time(w.get("last_heartbeat"))
         for w in workers
-        if w.get("status") != "online" and not is_android(system_info(w))
+        if w.get("status") != "online" and not reports_apps(system_info(w))
     ]
 
     for d in deployments:
@@ -302,7 +318,7 @@ def missing_deployments(
     cutoff = now - timedelta(seconds=STALE_WORKER_SECONDS)
     for worker in workers:
         info = system_info(worker)
-        if is_android(info) or is_desktop(info):
+        if reports_apps(info) or is_desktop(info):
             continue
         wid = worker["id"]
         docker_workers.add(wid)
