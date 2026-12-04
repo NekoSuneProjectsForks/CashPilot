@@ -186,26 +186,27 @@ correct architecture.
 (
   set -euo pipefail
 
+  volume_name=blurtd
   snapshot_url='https://REPLACE-WITH-VERIFIED-HOST/witness-0.9.1-arm64-latest.tar.lz4'
   # For AMD64, use the AMD64 witness archive instead.
   case "$snapshot_url" in
     *REPLACE-WITH-VERIFIED-HOST*) echo "Set snapshot_url first." >&2; exit 1 ;;
   esac
   wget --spider -q "$snapshot_url" || {
-    echo "Witness snapshot is unavailable." >&2
+    echo "Blurt snapshot is unavailable." >&2
     exit 1
   }
 
-  data_dir="$(docker volume inspect --format '{{ .Mountpoint }}' blurtd)"
-  running="$(docker ps -q --filter volume=blurtd)"
+  data_dir="$(docker volume inspect --format '{{ .Mountpoint }}' "$volume_name")"
+  running="$(docker ps -q --filter "volume=$volume_name")"
   if [ -n "$running" ]; then
-    echo "Stop containers using blurtd before restoring." >&2
+    echo "Stop containers using $volume_name before restoring." >&2
     exit 1
   fi
 
   existing="$(sudo find "$data_dir" -mindepth 1 -maxdepth 1 -print -quit)"
   if [ -n "$existing" ]; then
-    echo "Refusing to extract into a non-empty blurtd volume." >&2
+    echo "Refusing to extract into a non-empty $volume_name volume." >&2
     exit 1
   fi
 
@@ -221,6 +222,63 @@ data. Keep the stack's own `config.ini` outside the archive. Start the witness
 after extraction succeeds, check its logs, and wait for it to reach the chain
 head before re-enabling block signing. When upgrading a synced witness in
 place, keep its current volume and skip the snapshot import.
+
+### Blurt RPC node in Docker
+
+Use a separate volume when running an RPC node alongside a witness.
+The RPC image still mounts it at `/blurtd` inside the container.
+Create the RPC volume once, then start the node:
+
+```bash
+docker volume create blurtrpc-data
+docker run -d --network host --log-driver local --restart unless-stopped \
+  --mount type=volume,source=blurtrpc-data,target=/blurtd \
+  --name blurtrpc registry.gitlab.com/blurt/blurt/rpc:latest
+```
+
+For Dockge, use the following Compose stack. To maintain an editable config,
+place your RPC `config.ini` beside the Compose file before deployment. Start
+from [Blurt's RPC config example](https://gitlab.com/blurt/blurt/-/blob/dev/contrib/rpc-config.ini).
+Use **RPC → Files → /config.ini** in the NekoSune Dockge fork, save the edit
+and restart the RPC service. If the witness and RPC node share a Docker host,
+configure different listening ports where they would otherwise overlap.
+
+```yaml
+services:
+  rpc:
+    image: registry.gitlab.com/blurt/blurt/rpc:latest
+    container_name: blurtrpc
+    network_mode: host
+    logging:
+      driver: local
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: ./config.ini
+        target: /config.ini
+        bind:
+          create_host_path: false
+      - blurtrpc-data:/blurtd
+volumes:
+  blurtrpc-data:
+    external: true
+    name: blurtrpc-data
+```
+
+#### Presync a fresh RPC volume
+
+The supplied [AMD64 RPC 0.9.1 archive](https://blurt-chain.s3.nl-ams.scw.cloud/RPC-0.9.1-amd64-latest.tar.lz4)
+returned HTTP 404 (`NoSuchBucket`) on 4 December 2026. Use a working **RPC**
+snapshot for your Docker host architecture, or let the node sync from peers.
+An ARM64 witness snapshot is for the witness service.
+
+To presync, run `docker volume create blurtrpc-data` and keep the RPC node
+stopped. Use the [streaming extraction example](#presync-a-fresh-witness-volume)
+with `volume_name=blurtrpc-data` and the working RPC archive URL. With Docker's
+default data root this writes to `/var/lib/docker/volumes/blurtrpc-data/_data`.
+Start RPC after the extraction succeeds. If you already have a dedicated
+RPC volume named `blurtd`, you can keep it by using that name consistently
+in the mount and presync command. A volume should belong to only one node.
 
 ZENZO (ZNZ) remains unverified for deployment. Its
 [legacy core repository](https://github.com/ZENZO-Ecosystem/ZENZO-Core-Archive)
