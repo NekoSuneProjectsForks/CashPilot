@@ -34,6 +34,7 @@ env:
 
 jobs:
   image:
+    if: github.event_name == 'pull_request' || github.repository == 'GeiserX/CashPilot'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.tag.outputs.version }}

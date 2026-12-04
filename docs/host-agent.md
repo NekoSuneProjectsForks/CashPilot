@@ -89,3 +89,15 @@ detect:
   android:
     packages: ["com.example.app"]  # for the Android client
 ```
+
+## Builds on the NekoSuneProjectsForks fork
+
+Pull requests run validation. A matching change merged to main builds the Linux
+Docker images or the Windows x64 host agent. The **Fork images** and **Host agent**
+workflows can also be run from Actions for a branch. Branches under `build/`
+can trigger preview builds when the corresponding inputs change. Only the
+main Docker build updates the `latest` tags.
+
+Download `cashpilot-agent-windows-x64` from the Host agent run artifacts to
+track Windows desktop earners. For full Docker management on Windows, run the
+Linux worker image through Docker Desktop with the WSL 2 backend.

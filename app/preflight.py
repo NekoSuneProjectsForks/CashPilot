@@ -203,10 +203,13 @@ def assess(
     verdict_for_cpu = arch.supports(docker_conf, machine) if docker_conf.get("image") else None
     arch_checked = verdict_for_cpu is not None
     if verdict_for_cpu is False:
+        image = docker_conf["image"]
+        emulated = arch.amd64_emulation_platform(docker_conf, image, machine)
+        cpu_verdict = CHECK_YOURSELF if emulated else EARNS_NOTHING
         have = arch.describe_builds(docker_conf)
         findings.append(
             {
-                "verdict": EARNS_NOTHING,
+                "verdict": cpu_verdict,
                 "message": (
                     t(
                         "preflight.machine_publishes_no_build_only",
@@ -218,7 +221,7 @@ def assess(
                 ),
             }
         )
-        verdicts.append(EARNS_NOTHING)
+        verdicts.append(cpu_verdict)
 
     # The cross-machine half: what the REST of the fleet implies about this.
     for finding in _fleet_findings(

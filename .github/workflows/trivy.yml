@@ -1,6 +1,6 @@
 name: Trivy
 
-# Pull requests and pushes build each image on native amd64 and arm64
+# Pull requests build each image on native amd64 and arm64
 # runners. For releases and manual publishing, build.yml scans the actual
 # image by digest before tagging it. The weekly scan covers the newest
 # published tag of every image and checks every platform in that tag.
@@ -31,24 +31,6 @@ on:
       - ".trivyignore"
       - ".github/trivy/**"
       - ".github/workflows/trivy.yml"
-  push:
-    branches: [main]
-    paths:
-      - "Dockerfile"
-      - "Dockerfile.worker"
-      - "Dockerfile.tunnel"
-      - ".dockerignore"
-      - "entrypoint.sh"
-      - "tunnel/**"
-      - "pyproject.toml"
-      - "uv.lock"
-      - "app/**"
-      - "services/**"
-      - "scripts/cashpilot-gvisor"
-      - "scripts/cashpilot-vm"
-      - ".trivyignore"
-      - ".github/trivy/**"
-      - ".github/workflows/trivy.yml"
   schedule:
     - cron: "11 5 * * 2" # Tuesdays, 05:11 UTC
   workflow_dispatch:
@@ -58,7 +40,7 @@ permissions:
 
 jobs:
   gate:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:

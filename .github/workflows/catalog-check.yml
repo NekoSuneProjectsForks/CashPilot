@@ -33,8 +33,6 @@ on:
       # The web UI's own messages and their translations.
       - "app/i18n/**"
       - ".github/workflows/catalog-check.yml"
-  push:
-    branches: [main]
 
 permissions:
   contents: read

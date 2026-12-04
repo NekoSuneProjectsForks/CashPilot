@@ -181,3 +181,54 @@ class TestTheWorkerApi:
         ):
             resp = TestClient(worker_api.app).get("/api/runtimes")
         assert resp.json()["default"] == "runsc-hostnet"
+
+
+@pytest.mark.parametrize("daemon_arch", ["arm64", "amd64"])
+def test_theta_deploy_selects_amd64_on_arm64(daemon_arch):
+    client = _client()
+    client.version.return_value = {"Arch": daemon_arch}
+    conf = {"image": "theta/node@sha256:abc", "platforms": ["linux/amd64"], "tty": True}
+    with patch.object(orchestrator, "_catalog_docker", return_value=conf):
+        kwargs = _deploy(client, slug="theta-edge", image=conf["image"])
+
+    assert kwargs["tty"] is kwargs["stdin_open"] is True
+    if daemon_arch == "arm64":
+        assert kwargs["platform"] == "linux/amd64"
+        client.api.pull.assert_called_once_with(
+            "theta/node", tag="sha256:abc", stream=True, decode=True, platform="linux/amd64"
+        )
+    else:
+        assert "platform" not in kwargs
+        client.images.pull.assert_called_once_with(conf["image"])
+
+
+@pytest.mark.parametrize(
+    ("native_error", "architecture", "expected_platform"),
+    [
+        (None, "arm64", None),
+        (None, "amd64", "linux/amd64"),
+        ("no matching manifest for linux/arm64/v8 in the manifest list entries", "amd64", "linux/amd64"),
+        ("unauthorized: authentication required", "arm64", None),
+    ],
+)
+def test_arm64_deploy_falls_back_only_for_an_amd64_image_or_a_missing_manifest(
+    native_error, architecture, expected_platform
+):
+    client = _client()
+    client.version.return_value = {"Arch": "aarch64"}
+    client.images.get.return_value.attrs = {"Architecture": architecture, "Config": {}}
+    client.api.pull.side_effect = [
+        [{"error": native_error}] if native_error else [],
+        [],
+    ]
+
+    kwargs = _deploy(client, image="example/custom:latest")
+
+    assert kwargs.get("platform") == expected_platform
+    pulls = client.api.pull.call_args_list
+    assert "platform" not in pulls[0].kwargs
+    if native_error and expected_platform:
+        assert len(pulls) == 2
+        assert pulls[1].kwargs["platform"] == "linux/amd64"
+    else:
+        assert len(pulls) == 1

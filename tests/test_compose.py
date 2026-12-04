@@ -456,3 +456,20 @@ class TestCommandAndVolumeSubstitution:
         cmd = parsed["services"]["cashpilot-honeygain"]["command"]
         assert "-email a@b.c" in cmd
         assert "${HONEYGAIN_EMAIL}" not in cmd
+
+
+@pytest.mark.parametrize("target", [None, "aarch64", "amd64"])
+def test_amd64_only_compose_has_a_platform_for_arm64_or_portable_exports(target):
+    service = _mock_service(slug="theta-edge", image="thetalabsorg/edgelauncher_mainnet")
+    service["docker"]["platforms"] = ["linux/amd64"]
+
+    result = compose_generator._service_to_compose(service, arch=target)
+
+    assert result.get("platform") == (None if target == "amd64" else "linux/amd64")
+
+
+def test_compose_keeps_the_default_platform_for_a_native_arm64_image():
+    service = _mock_service()
+    service["docker"]["platforms"] = ["linux/amd64", "linux/arm64"]
+
+    assert "platform" not in compose_generator._service_to_compose(service, arch="arm64")

@@ -46,7 +46,7 @@ env:
 jobs:
   # Not named `test`: that is the required check from test.yml in the ruleset.
   image:
-    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    if: github.event_name == 'pull_request' || github.repository == 'GeiserX/CashPilot'
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.tag.outputs.version }}

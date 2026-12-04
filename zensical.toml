@@ -180,6 +180,7 @@ nav = [
       { "Multi-node fleet management" = "fleet.md" },
       { "LAN miner readings" = "mining-devices.md" },
       { "Running on ARM" = "arm.md" },
+      { "Passive earning options" = "passive-earning-options.md" },
       { "Custom services" = "custom-services.md" },
       { "Proxied copies" = "proxies.md" },
       { "GPU services" = "gpu.md" },
