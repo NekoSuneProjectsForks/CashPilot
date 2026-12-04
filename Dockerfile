@@ -27,8 +27,6 @@ FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15d
 # Both apps used to hardcode "0.1.0" while releases were tag-driven and past
 # 1.11, which made UI/worker skew undetectable (CashPilot-l6c). Defaults to dev
 # so a local `docker build` says so rather than claiming a release.
-ARG CASHPILOT_VERSION=dev
-ENV CASHPILOT_VERSION=$CASHPILOT_VERSION
 
 LABEL maintainer="Sergio Fernandez <9169332+GeiserX@users.noreply.github.com>"
 LABEL org.opencontainers.image.description="CashPilot - Self-hosted passive income orchestrator"
@@ -58,6 +56,11 @@ COPY services/ ./services/
 COPY scripts/cashpilot-gvisor scripts/cashpilot-vm ./scripts/
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
+
+# The version is set last: it changes on every build, and anything after an
+# ARG that changed is rebuilt, so above here every layer stays cached.
+ARG CASHPILOT_VERSION=dev
+ENV CASHPILOT_VERSION=$CASHPILOT_VERSION
 
 VOLUME /data
 EXPOSE 8080

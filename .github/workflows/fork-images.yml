@@ -1,20 +1,29 @@
 name: Fork images
 
-# Builds this fork's own UI and worker images, multi-arch (amd64 + arm64):
+# Builds this fork's own UI and worker images for amd64 and arm64:
 #
 #   ghcr.io/<owner>/cashpilot:latest          and :sha-<short>, :<branch>
 #   ghcr.io/<owner>/cashpilot-worker:latest   and :sha-<short>, :<branch>
 #
+# Fast rebuilds:
+#   - Each architecture builds NATIVELY on its own runner (ubuntu-24.04 and
+#     ubuntu-24.04-arm), never under QEMU, which made a cold arm64 build take
+#     around 25 minutes.
+#   - Layers are cached in the registry (:buildcache-<arch> next to the image),
+#     which GitHub never evicts, plus the Actions cache as a second source. Only
+#     the layers whose inputs changed are rebuilt: a change in app/ rebuilds the
+#     last COPY layers, uv.lock rebuilds the Python packages, nothing else
+#     touches the base layers. The Dockerfiles set the version (which changes
+#     on every build) last, so it never invalidates the layers above it.
+#   - The two per-arch images are pushed by digest and joined into one
+#     multi-arch tag by the last job, so the tag never points at half a build.
+#
 # GitHub's registry needs no setup: the workflow's own token pushes there.
 # To also push to Docker Hub, add the repository secrets DOCKERHUB_USERNAME and
-# DOCKERHUB_TOKEN (an access token with write scope). The images then go to
-# <DOCKERHUB_NAMESPACE or DOCKERHUB_USERNAME>/cashpilot and /cashpilot-worker.
+# DOCKERHUB_TOKEN; the images then also go to <DOCKERHUB_NAMESPACE or
+# DOCKERHUB_USERNAME>/cashpilot and /cashpilot-worker.
 #
-# build.yml stays as upstream has it: it publishes drumsergio/*, the upstream
-# maintainer's Docker Hub account, which this fork cannot push to.
-#
-# :latest is only moved by a build of main. A build of any other branch gets
-# its branch tag and its commit tag.
+# :latest is only moved by a build of main.
 
 on:
   push:
@@ -23,6 +32,8 @@ on:
       - "app/**"
       - "services/**"
       - "tunnel/**"
+      - "scripts/cashpilot-gvisor"
+      - "scripts/cashpilot-vm"
       - "Dockerfile"
       - "Dockerfile.worker"
       - "entrypoint.sh"
@@ -45,12 +56,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        image: [cashpilot, cashpilot-worker]
+        arch: [amd64, arm64]
         include:
           - image: cashpilot
             dockerfile: Dockerfile
           - image: cashpilot-worker
             dockerfile: Dockerfile.worker
-    runs-on: ubuntu-latest
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: read
       packages: write
@@ -58,39 +75,78 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Work out the image names and tags
-        id: tags
+      - name: Names
+        id: names
         env:
           IMAGE: ${{ matrix.image }}
-          HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
-          HUB_NAMESPACE: ${{ vars.DOCKERHUB_NAMESPACE }}
-          BRANCH: ${{ github.ref_name }}
         run: |
-          set -euo pipefail
           owner="${GITHUB_REPOSITORY_OWNER,,}"
-          short="${GITHUB_SHA::7}"
-          branch_tag="$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9._-' '-' | cut -c1-120)"
-          names=("ghcr.io/${owner}/${IMAGE}")
-          if [ -n "$HUB_USER" ]; then
-            names+=("${HUB_NAMESPACE:-$HUB_USER}/${IMAGE}")
-            echo "dockerhub=true" >> "$GITHUB_OUTPUT"
-          fi
-          tags=()
-          for name in "${names[@]}"; do
-            tags+=("${name}:sha-${short}" "${name}:${branch_tag}")
-            if [ "$BRANCH" = main ]; then
-              tags+=("${name}:latest")
-            fi
-          done
-          {
-            echo "tags<<EOF"
-            printf '%s\n' "${tags[@]}"
-            echo "EOF"
-            echo "version=fork-${short}"
-          } >> "$GITHUB_OUTPUT"
-          printf 'Will push:\n'; printf '  %s\n' "${tags[@]}"
+          echo "repo=ghcr.io/${owner}/${IMAGE}" >> "$GITHUB_OUTPUT"
+          echo "version=fork-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          platforms: linux/${{ matrix.arch }}
+          build-args: |
+            CASHPILOT_VERSION=${{ steps.names.outputs.version }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+          outputs: type=image,name=${{ steps.names.outputs.repo }},push-by-digest=true,name-canonical=true,push=true
+          # Registry cache first (never evicted), the Actions cache as a fallback.
+          cache-from: |
+            type=registry,ref=${{ steps.names.outputs.repo }}:buildcache-${{ matrix.arch }}
+            type=gha,scope=fork-${{ matrix.image }}-${{ matrix.arch }}
+          cache-to: |
+            type=registry,ref=${{ steps.names.outputs.repo }}:buildcache-${{ matrix.arch }},mode=max,image-manifest=true,oci-mediatypes=true
+            type=gha,scope=fork-${{ matrix.image }}-${{ matrix.arch }},mode=max
+
+      - name: Keep the digest for the merge job
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          KEY: ${{ matrix.image }}-${{ matrix.arch }}
+        run: |
+          mkdir -p digests
+          echo "$DIGEST" > "digests/${KEY}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: digest-${{ matrix.image }}-${{ matrix.arch }}
+          path: digests/*
+          retention-days: 1
+          if-no-files-found: error
+
+  merge:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [cashpilot, cashpilot-worker]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          pattern: digest-${{ matrix.image }}-*
+          merge-multiple: true
+          path: digests
+
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
       - name: Log in to GitHub Container Registry
@@ -101,24 +157,43 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Log in to Docker Hub
-        if: steps.tags.outputs.dockerhub == 'true'
+        id: hub
+        if: env.HUB_USER != ''
+        env:
+          HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push
-        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
-        with:
-          context: .
-          file: ${{ matrix.dockerfile }}
-          platforms: linux/amd64,linux/arm64
-          push: true
-          tags: ${{ steps.tags.outputs.tags }}
-          build-args: |
-            CASHPILOT_VERSION=${{ steps.tags.outputs.version }}
-          labels: |
-            org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.revision=${{ github.sha }}
-          cache-from: type=gha,scope=fork-${{ matrix.image }}
-          cache-to: type=gha,mode=max,scope=fork-${{ matrix.image }}
+      - name: Tag the multi-arch image
+        env:
+          IMAGE: ${{ matrix.image }}
+          HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          HUB_NAMESPACE: ${{ vars.DOCKERHUB_NAMESPACE }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          src="ghcr.io/${owner}/${IMAGE}"
+          short="${GITHUB_SHA::7}"
+          branch_tag="$(printf '%s' "$BRANCH" | tr '[:upper:]' '[:lower:]' | tr -c 'a-z0-9._-' '-' | cut -c1-120)"
+          names=("$src")
+          if [ -n "$HUB_USER" ]; then
+            names+=("docker.io/${HUB_NAMESPACE:-$HUB_USER}/${IMAGE}")
+          fi
+          tag_args=()
+          for name in "${names[@]}"; do
+            tag_args+=(-t "${name}:sha-${short}" -t "${name}:${branch_tag}")
+            if [ "$BRANCH" = main ]; then
+              tag_args+=(-t "${name}:latest")
+            fi
+          done
+          sources=()
+          for f in digests/*; do
+            sources+=("${src}@$(cat "$f")")
+          done
+          echo "Joining ${sources[*]}"
+          printf '  %s\n' "${tag_args[@]}" | grep -v '^  -t$'
+          docker buildx imagetools create "${tag_args[@]}" "${sources[@]}"
+          docker buildx imagetools inspect "${src}:sha-${short}"

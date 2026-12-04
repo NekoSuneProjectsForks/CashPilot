@@ -68,6 +68,48 @@ Ethereum RPC (`eth_getBalance`, chain 361), so the balance history and the TFUEL
 value appear on the dashboard. Other RPC methods (`edgecore.GetVersion`,
 `edgecore.GetPeers`, `edgecore.GetEdgeNodeSummary`) are useful for checking the node.
 
+### 4. Your node wallet: back it up and open it
+
+The node makes its own wallet on first start, and its TFUEL lands there. CashPilot
+never reads, stores or shows the private key: the dashboard only knows the public
+address. Getting at the wallet is done on the machine itself:
+
+1. **Address** (public, safe to share):
+
+   ```bash
+   curl -s -X POST -H 'Content-Type: application/json' \
+     --data '{"jsonrpc":"2.0","method":"edgecore.GetStatus","params":[],"id":1}' \
+     http://localhost:17888/rpc
+   ```
+
+2. **Find the encrypted key file.** The keystore is in `edgecore/key/encrypted` under the
+   node's data, named after the address. In the CashPilot container:
+
+   ```bash
+   docker exec cashpilot-theta-edge ls /edgelauncher/data/mainnet/edgecore/key/encrypted
+   ```
+
+   (With Theta's own compose file, which mounts `~/.edgelauncher`, it is
+   `~/.edgelauncher/edgecore/key/encrypted` on the host.)
+
+3. **Copy it off the box** and keep it with the node password, offline:
+
+   ```bash
+   docker cp cashpilot-theta-edge:/edgelauncher/data/mainnet/edgecore/key/encrypted/<file> ./theta-edge-wallet.json
+   chmod 600 ./theta-edge-wallet.json
+   ```
+
+4. **Open it in Theta Wallet** ([wallet.thetatoken.org](https://wallet.thetatoken.org)): unlock with the
+   keystore file and the node password, then send the TFUEL wherever you like. If the
+   wallet refuses the file, keep the backup anyway: the node can still be restored from
+   the data volume and the password.
+
+5. **Staking to it as an Elite Edge Node:** `edgecore.GetEdgeNodeSummary` (same RPC)
+   returns the node summary that Theta Wallet asks for when you stake TFUEL to an Edge Node.
+
+Anyone with the key file and the password owns the TFUEL. Never paste either into
+CashPilot, a chat, or a website other than Theta Wallet.
+
 ## Docker Configuration
 
 - **Image:** `thetalabsorg/edgelauncher_mainnet`

@@ -41,7 +41,7 @@ docker:
   volumes: ["theta-edge-data:/edgelauncher/data/mainnet"]
   critical_volumes:
     - target: "/edgelauncher/data/mainnet"
-      holds: "The Edge Node's encrypted key, which is its identity and holds its TFUEL. Deleting it loses the node and anything not yet withdrawn."
+      holds: "The Edge Node's encrypted wallet key (edgecore/key/encrypted), which is its identity and holds its TFUEL. Deleting it loses the node and anything not yet withdrawn."
   command: ""
   network_mode: ""
 
