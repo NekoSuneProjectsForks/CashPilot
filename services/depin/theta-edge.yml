@@ -96,3 +96,15 @@ rating:
     kind: our_experience
     source: https://github.com/GeiserX/CashPilot/blob/main/services/depin/theta-edge.yml
     checked_on: "2026-11-04"
+
+# Where the provider's own app or extension shows up on a computer
+# (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).
+detect:
+  windows:
+    processes:
+    - Theta Edge Node
+    installed:
+    - Theta Edge
+  macos:
+    processes:
+    - Theta Edge Node

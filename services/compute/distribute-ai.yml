@@ -1,0 +1,105 @@
+name: Distribute.ai
+slug: distribute-ai
+category: compute
+status: active
+payout_unverified: true
+website: https://distribute.ai
+description: Distribute.ai runs AI inference on idle CPUs and GPUs. Its desktop app (Windows, macOS, Linux)
+  or browser extension takes inference jobs in the background and earns rewards toward the DIS token.
+short_description: AI inference on idle CPU/GPU - desktop app or extension
+referral:
+  signup_url: https://distribute.ai
+docker:
+  image: ''
+  platforms: []
+  env: []
+  ports: []
+  volumes: []
+  command: ''
+  network_mode: ''
+requirements:
+  residential_ip: false
+  min_bandwidth: ''
+  gpu: false
+  min_storage: ''
+payment:
+  methods:
+  - crypto
+  minimum_payout: ''
+  currency: POINTS
+  frequency: Airdrop / points
+earnings:
+  monthly_low: 0
+  monthly_high: 5
+  currency: USD
+  per: device
+  notes: Points or token rewards; real value depends on future distributions.
+cashout:
+  method: redirect
+  dashboard_url: https://distribute.ai
+  min_amount: null
+  currency: POINTS
+  notes: Check the provider's dashboard for how and when rewards can be claimed.
+platforms:
+- windows
+- macos
+- linux
+- browser-extension
+collector:
+  type: manual
+  notes: No public earnings API known. Detected on computers by the host agent (app/host_detect.py).
+payout:
+  model: unknown
+  notes: 'Not yet determined: CashPilot has not checked yet where this service keeps your earnings.'
+disclosure:
+  sells: Compute (AI inference)
+  third_party_traffic: Unknown. Runs other people's inference jobs; whose is not documented.
+  data_collected: Account details, IP address, device and uptime data. The client is closed source.
+  isp_risk: Depends on what the provider routes through your connection; not documented.
+  account_rules: Not reviewed.
+# Where the app or extension shows up on a computer (app/host_detect.py).
+detect:
+  extensions:
+    chromium:
+    - knhbjeinoabfecakfppapfgdhcpnekmm
+  windows:
+    processes:
+    - Distribute
+    - distribute.ai
+    installed:
+    - Distribute
+  macos:
+    processes:
+    - Distribute
+rating:
+  reviewed_on: '2026-12-04'
+  verdicts:
+    payout_record: unknown
+    payout_terms: unknown
+    account_safety: unknown
+    terms_fit: fair
+    traffic_transparency: unknown
+    privacy: unknown
+    identity_checks: unknown
+    support: unknown
+    earnings_realism: unknown
+    longevity: unknown
+  notes:
+    payout_record: Added from the Windows/extension detection work; no payout of our own and no independent
+      payout reports checked yet.
+    payout_terms: Terms not reviewed yet.
+    account_safety: No reports checked either way.
+    terms_fit: Own app or extension, CashPilot cannot deploy or update it
+    traffic_transparency: Not reviewed.
+    privacy: Closed-source client; privacy policy not reviewed.
+    identity_checks: Not documented on the pages we read.
+    support: No pattern found.
+    earnings_realism: Not measured.
+    longevity: Not checked.
+  cons:
+  - text: 'CashPilot does not run Distribute.ai: you use the provider''s own app or extension, so CashPilot
+      can only detect it with the host agent, not deploy or update it.'
+    criterion: terms_fit
+    kind: our_experience
+    source: https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/compute/distribute-ai.yml
+    checked_on: '2026-12-04'

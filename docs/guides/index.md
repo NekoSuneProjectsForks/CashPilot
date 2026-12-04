@@ -4,7 +4,7 @@
 
 Setup and configuration for every service CashPilot supports.
 
-**75 services** across 6 categories. The table is sortable — click a heading to reorder it.
+**92 services** across 6 categories. The table is sortable — click a heading to reorder it.
 
 !!! tip "Choosing what to run"
 
@@ -39,6 +39,7 @@ Setup and configuration for every service CashPilot supports.
 | [Bitping](bitping.md) | — | Docker | $0.05 | active |
 | [Bytebenefit](bytebenefit.md) | Residential IP | App only | $5 | active |
 | [Bytelixir](bytelixir.md) | Residential IP | App only | $5 | active |
+| [CastarSDK](castarsdk.md) | Residential IP | Docker | — | active |
 | [earn.cc](earncc.md) | Residential IP | App only | — | dead |
 | [Earn.fm](earnfm.md) | Residential IP preferred | Docker | $15 | active |
 | [EarnApp](earnapp.md) | Residential IP | Docker | $10 | active |
@@ -47,6 +48,7 @@ Setup and configuration for every service CashPilot supports.
 | [IdlePay](idlepay.md) | Residential IP preferred | Docker | $10 | beta |
 | [IPRoyal Pawns](iproyal.md) | Residential IP | Docker | $5 | active |
 | [MystNodes](mysterium.md) | — | Docker | 5 MYST | active |
+| [PacketSDK](packetsdk.md) | Residential IP | Docker | — | active |
 | [PacketShare](packetshare.md) | Residential IP | Docker | $5 | dead |
 | [PacketStream](packetstream.md) | Residential IP | Docker | $5 | active |
 | [Peer2Profit](peer2profit.md) | — | Docker | $2 | dead |
@@ -66,25 +68,36 @@ Setup and configuration for every service CashPilot supports.
 | Service | Needs | Runs as | Minimum payout | Status |
 |---|---|---|---|---|
 | [Anyone Protocol](anyone-protocol.md) | 10 Mbps | Docker | — | active |
+| [Bless](bless.md) | Residential IP | App only | — | active |
 | [Blockcast (BEACON)](blockcast.md) | Residential IP | App only | Points only (no token yet) | beta |
 | [BlockMesh (Perceptron Network)](blockmesh.md) | Residential IP | App only | — | dropped |
 | [Dawn Internet](dawn.md) | Residential IP | App only | — | active |
 | [Deeper Network](deeper-network.md) | Residential IP | App only | — | active |
+| [DePINed](depined.md) | Residential IP | App only | — | active |
+| [DeSpeed](despeed.md) | Residential IP | App only | — | active |
+| [Functor Network](functor.md) | Residential IP | App only | — | active |
+| [Gaea](gaea.md) | Residential IP | App only | — | active |
 | [GagaNode](gaganode.md) | — | App only | — | dead |
 | [Gradient Network](gradient.md) | Residential IP | App only | — | broken |
 | [Grass](grass.md) | Residential IP | App only | — | active |
 | [Helium](helium.md) | Residential IP | App only | — | active |
+| [Hivello](hivello.md) | Residential IP | App only | — | active |
+| [Kaisar](kaisar.md) | Residential IP | App only | — | active |
 | [Koii Network](koii.md) | — | App only | — | dead |
+| [MeshChain](meshchain.md) | Residential IP | App only | — | active |
 | [Network3](network3.md) | — | App only | — | dead |
 | [Nodepay](nodepay.md) | Residential IP | App only | — | active |
 | [Noderr Micronodes](noderr.md) | — | App only | — | beta |
 | [Nodle](nodle.md) | — | App only | — | active |
+| [OpenLoop](openloop.md) | Residential IP | App only | — | active |
 | [PassiveApp](passiveapp.md) | Residential IP | App only | $5 | active |
 | [Presearch](presearch.md) | — | Docker | — | dead |
 | [Sentinel dVPN](sentinel-dvpn.md) | 10 Mbps | App only | — | active |
+| [Streamr](streamr.md) | — | App only | — | active |
 | [Teneo Protocol](teneo.md) | Residential IP | App only | — | active |
 | [Theta Edge Node](theta-edge.md) | — | App only | — | active |
 | [Titan Network](titan.md) | Residential IP, Storage 50GB | App only | — | active |
+| [Toggle](toggle.md) | Residential IP | App only | — | active |
 | [Uprock](uprock.md) | Residential IP | App only | 250 UPT | active |
 | [Wipter](wipter.md) | Residential IP | App only | $20 | active |
 
@@ -93,8 +106,11 @@ Setup and configuration for every service CashPilot supports.
 | Service | Needs | Runs as | Minimum payout | Status |
 |---|---|---|---|---|
 | [Clore.ai](clore-ai.md) | GPU, Storage 32GB, 100 Mbps up and down | App only | 200 CLORE | active |
+| [Distribute.ai](distribute-ai.md) | — | App only | — | active |
 | [Flux](flux.md) | Storage 220GB, 25 Mbps | App only | — | active |
+| [GAIMIN](gaimin.md) | GPU | App only | — | active |
 | [Golem Network](golem.md) | Storage 20GB, 10 Mbps | App only | — | active |
+| [Heisenberg](heisenberg.md) | — | App only | — | active |
 | [io.net](ionet.md) | GPU | App only | — | active |
 | [Nosana](nosana.md) | GPU, Storage 50GB, 50 Mbps | App only | — | active |
 | [Salad](salad.md) | GPU, Residential IP | App only | $5 | active |
@@ -125,6 +141,7 @@ Setup and configuration for every service CashPilot supports.
 | [Kryptex Pool (Tari Cuckaroo29)](kryptex-tari-cuckaroo29.md) | GPU | External miner | 0.00001 BTC via Lightning (other methods vary) | beta |
 | [Kryptex Pool (Tari RandomX)](kryptex-tari-randomx.md) | — | Docker | 0.00001 BTC via Lightning (other methods vary) | beta |
 | [Kryptex Pool (Xelis)](kryptex-xelis.md) | GPU | Docker | 0.00001 BTC via Lightning (other methods vary) | beta |
+| [NiceHash QuickMiner](nicehash.md) | GPU | External miner | — | active |
 | [OCEAN](ocean.md) | — | Tracked pool | 0.01048576 BTC | beta |
 | [SRBMiner-Multi (GPU mining)](srbminer-multi.md) | GPU | Docker | 1 PRL (HeroMiners) | beta |
 | [SupportXMR](supportxmr.md) | — | Tracked pool | 0.1 XMR (automatic), 0.01 XMR on request | beta |

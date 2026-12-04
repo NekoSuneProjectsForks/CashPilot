@@ -1963,6 +1963,18 @@
     "text": "pinapanatili itong nakahinto ng worker: {reason}.",
     "source": "62e12a3f609c"
   },
+  "app.attn.host_ext_stopped": {
+    "text": "naka-install ang browser extension, pero walang nakabukas na browser na may nito. Buksan ang browser sa computer na iyon para mapatakbo ulit.",
+    "source": "fdcac7f4cffa"
+  },
+  "app.attn.host_stopped": {
+    "text": "hindi tumatakbo ang app sa computer na ito. Buksan ito roon para mapatakbo ulit.",
+    "source": "3185a45ab29f"
+  },
+  "app.attn.host_unknown": {
+    "text": "hindi matukoy ng computer na ito kung tumatakbo ang app.",
+    "source": "e4a22efe0c05"
+  },
   "app.attn.ignore": {
     "text": "Balewalain",
     "source": "fce77c34d3fe"
@@ -4630,6 +4642,14 @@
   "app.row.health_title_uptime": {
     "text": "Kalusugan {score}/100 · {uptime}% uptime · {restarts} restart · {crashes} crash (7d)",
     "source": "6694f5879411"
+  },
+  "app.row.host_app": {
+    "text": "Desktop app",
+    "source": "7102842054a4"
+  },
+  "app.row.host_extension_in": {
+    "text": "Extension sa {browsers}",
+    "source": "525c0f1d6298"
   },
   "app.row.instances": {
     "text": "{n, plural, one {# instance} other {# instance}}",
@@ -8718,6 +8738,10 @@
   "fleet.flag.enrolling_tip": {
     "text": "Nabigyan na ng sariling key ang worker na ito pero hindi pa nito ito ginagamit, kaya gumagana pa rin ang shared key para dito nang sandali. Kusa itong mawawala sa susunod na heartbeat ng worker.",
     "source": "238fd4a49fa3"
+  },
+  "fleet.flag.host_tip": {
+    "text": "Isang computer na nagpapatakbo ng CashPilot host agent: iniuulat nito ang mga earning app at browser extension na naka-install doon.",
+    "source": "babcba247711"
   },
   "fleet.flag.how_to_fix": {
     "text": "Paano ayusin",

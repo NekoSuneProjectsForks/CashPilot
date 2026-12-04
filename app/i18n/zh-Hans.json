@@ -1963,6 +1963,18 @@
     "text": "工作节点使其保持停止：{reason}。",
     "source": "62e12a3f609c"
   },
+  "app.attn.host_ext_stopped": {
+    "text": "浏览器扩展已安装，但没有打开装有它的浏览器。请在那台电脑上打开浏览器以重新启动。",
+    "source": "fdcac7f4cffa"
+  },
+  "app.attn.host_stopped": {
+    "text": "该应用未在这台电脑上运行。请在那台电脑上打开它以重新启动。",
+    "source": "3185a45ab29f"
+  },
+  "app.attn.host_unknown": {
+    "text": "这台电脑无法判断该应用是否在运行。",
+    "source": "e4a22efe0c05"
+  },
   "app.attn.ignore": {
     "text": "忽略",
     "source": "fce77c34d3fe"
@@ -4630,6 +4642,14 @@
   "app.row.health_title_uptime": {
     "text": "健康状况 {score}/100 · 正常运行时间 {uptime}% · 重启 {restarts} 次 · 崩溃 {crashes} 次（7 天）",
     "source": "6694f5879411"
+  },
+  "app.row.host_app": {
+    "text": "桌面应用",
+    "source": "7102842054a4"
+  },
+  "app.row.host_extension_in": {
+    "text": "{browsers} 中的扩展",
+    "source": "525c0f1d6298"
   },
   "app.row.instances": {
     "text": "{n, plural, other {# 个实例}}",
@@ -8718,6 +8738,10 @@
   "fleet.flag.enrolling_tip": {
     "text": "此工作节点已获发自己的密钥，但尚未使用，因此在短时间内共享密钥对它仍然有效。工作节点下一次心跳时，此标记会自行清除。",
     "source": "238fd4a49fa3"
+  },
+  "fleet.flag.host_tip": {
+    "text": "运行 CashPilot 主机代理的电脑：它会报告其中安装的赚钱应用和浏览器扩展。",
+    "source": "babcba247711"
   },
   "fleet.flag.how_to_fix": {
     "text": "如何修复",

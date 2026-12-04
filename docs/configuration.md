@@ -74,6 +74,7 @@ defensible on its own; together they are impossible to guess.
 | `CASHPILOT_WORKER_NETWORK` | detected | `residential` or `hosting`. | - |
 | `CASHPILOT_DRIFT_WARNINGS` | on | `off` stops reporting each container's settings, so the UI judges none of this worker's containers against the catalog. | - |
 | `CASHPILOT_EGRESS_DETECT` | on | Hourly public-IP lookup. `off` disables it. | - |
+| `CASHPILOT_HOST_DETECT` | off | `on` also reports the earning desktop apps and browser extensions found on this machine (app/host_detect.py). Only useful for a worker that runs directly on the computer, not in a container; see [Desktop apps and extensions](host-agent.md). | - |
 | `CASHPILOT_EGRESS_IP` | unset | State the public IP directly. A LAN or tailnet address is rejected. | - |
 | `CASHPILOT_EGRESS_IP_URL` | unset | Custom IP-echo endpoint. | - |
 | `CASHPILOT_ALLOWED_VOLUME_ROOTS` | unset | Host paths a deploy may bind-mount. | - |

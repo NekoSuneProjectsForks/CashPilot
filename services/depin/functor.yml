@@ -1,0 +1,93 @@
+name: Functor Network
+slug: functor
+category: depin
+status: active
+payout_unverified: true
+website: https://functor.gitbook.io/functor-network-docs
+description: Functor Network's Chrome extension turns the browser into a light node that helps carry automated
+  cross-chain transactions, earning Functor rewards.
+short_description: Browser light node - earns Functor rewards
+referral:
+  signup_url: https://functor.gitbook.io/functor-network-docs
+docker:
+  image: ''
+  platforms: []
+  env: []
+  ports: []
+  volumes: []
+  command: ''
+  network_mode: ''
+requirements:
+  residential_ip: true
+  min_bandwidth: ''
+  gpu: false
+  min_storage: ''
+payment:
+  methods:
+  - crypto
+  minimum_payout: ''
+  currency: POINTS
+  frequency: Airdrop / points
+earnings:
+  monthly_low: 0
+  monthly_high: 5
+  currency: USD
+  per: device
+  notes: Points or token rewards; real value depends on future distributions.
+cashout:
+  method: redirect
+  dashboard_url: https://functor.gitbook.io/functor-network-docs
+  min_amount: null
+  currency: POINTS
+  notes: Check the provider's dashboard for how and when rewards can be claimed.
+platforms:
+- browser-extension
+collector:
+  type: manual
+  notes: No public earnings API known. Detected on computers by the host agent (app/host_detect.py).
+payout:
+  model: unknown
+  notes: 'Not yet determined: CashPilot has not checked yet where this service keeps your earnings.'
+disclosure:
+  sells: Light-node work
+  third_party_traffic: No. A light node for transactions; not documented to route other people's web traffic.
+  data_collected: Account details, IP address, device and uptime data. The client is closed source.
+  isp_risk: Depends on what the provider routes through your connection; not documented.
+  account_rules: Not reviewed.
+# Where the app or extension shows up on a computer (app/host_detect.py).
+detect:
+  extensions:
+    chromium:
+    - gahmmgacnfeohncipkjfjfbdlpbfkfhi
+rating:
+  reviewed_on: '2026-12-04'
+  verdicts:
+    payout_record: unknown
+    payout_terms: unknown
+    account_safety: unknown
+    terms_fit: fair
+    traffic_transparency: unknown
+    privacy: unknown
+    identity_checks: unknown
+    support: unknown
+    earnings_realism: unknown
+    longevity: unknown
+  notes:
+    payout_record: Added from the Windows/extension detection work; no payout of our own and no independent
+      payout reports checked yet.
+    payout_terms: Terms not reviewed yet.
+    account_safety: No reports checked either way.
+    terms_fit: Own app or extension, CashPilot cannot deploy or update it
+    traffic_transparency: Not reviewed.
+    privacy: Closed-source client; privacy policy not reviewed.
+    identity_checks: Not documented on the pages we read.
+    support: No pattern found.
+    earnings_realism: Not measured.
+    longevity: Not checked.
+  cons:
+  - text: 'CashPilot does not run Functor Network: you use the provider''s own app or extension, so CashPilot
+      can only detect it with the host agent, not deploy or update it.'
+    criterion: terms_fit
+    kind: our_experience
+    source: https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/depin/functor.yml
+    checked_on: '2026-12-04'

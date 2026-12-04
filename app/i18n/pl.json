@@ -1963,6 +1963,18 @@
     "text": "worker trzyma go zatrzymanym: {reason}.",
     "source": "62e12a3f609c"
   },
+  "app.attn.host_ext_stopped": {
+    "text": "rozszerzenie jest zainstalowane, ale żadna przeglądarka, która je ma, nie jest otwarta. Otwórz przeglądarkę na tym komputerze, aby uruchomić je ponownie.",
+    "source": "fdcac7f4cffa"
+  },
+  "app.attn.host_stopped": {
+    "text": "aplikacja nie działa na tym komputerze. Otwórz ją tam, aby uruchomić ją ponownie.",
+    "source": "3185a45ab29f"
+  },
+  "app.attn.host_unknown": {
+    "text": "ten komputer nie mógł ustalić, czy aplikacja działa.",
+    "source": "e4a22efe0c05"
+  },
   "app.attn.ignore": {
     "text": "Ignoruj",
     "source": "fce77c34d3fe"
@@ -4630,6 +4642,14 @@
   "app.row.health_title_uptime": {
     "text": "Kondycja {score}/100 · dostępność {uptime}% · restarty: {restarts} · awarie: {crashes} (7 dni)",
     "source": "6694f5879411"
+  },
+  "app.row.host_app": {
+    "text": "Aplikacja na komputer",
+    "source": "7102842054a4"
+  },
+  "app.row.host_extension_in": {
+    "text": "Rozszerzenie w {browsers}",
+    "source": "525c0f1d6298"
   },
   "app.row.instances": {
     "text": "{n, plural, one {# instancja} few {# instancje} many {# instancji} other {# instancji}}",
@@ -8718,6 +8738,10 @@
   "fleet.flag.enrolling_tip": {
     "text": "Ten worker dostał własny klucz, ale jeszcze go nie użył, więc przez krótki czas nadal działa dla niego wspólny klucz. Oznaczenie zniknie samo przy następnym sygnale życia workera.",
     "source": "238fd4a49fa3"
+  },
+  "fleet.flag.host_tip": {
+    "text": "Komputer z agentem hosta CashPilot: zgłasza zainstalowane na nim aplikacje zarobkowe i rozszerzenia przeglądarki.",
+    "source": "babcba247711"
   },
   "fleet.flag.how_to_fix": {
     "text": "Jak to naprawić",

@@ -1,0 +1,97 @@
+name: NiceHash QuickMiner
+slug: nicehash
+category: mining
+status: active
+payout_unverified: true
+website: https://www.nicehash.com
+description: NiceHash QuickMiner is NiceHash's Windows miner. It rents your GPU's (and optionally CPU's)
+  hash power to NiceHash buyers and pays in Bitcoin to your NiceHash wallet.
+short_description: Windows GPU/CPU miner - paid in BTC
+referral:
+  signup_url: https://www.nicehash.com
+docker:
+  image: ''
+  platforms: []
+  env: []
+  ports: []
+  volumes: []
+  command: ''
+  network_mode: ''
+requirements:
+  residential_ip: false
+  min_bandwidth: ''
+  gpu: true
+  min_storage: ''
+payment:
+  methods:
+  - crypto
+  minimum_payout: ''
+  currency: BTC
+  frequency: Daily payouts to the NiceHash wallet
+earnings:
+  monthly_low: 0
+  monthly_high: 30
+  currency: USD
+  per: device
+  notes: Depends on GPU, power price and hashrate market.
+cashout:
+  method: redirect
+  dashboard_url: https://www.nicehash.com/my/mining/rigs
+  min_amount: null
+  currency: BTC
+  notes: Check the provider's dashboard for how and when rewards can be claimed.
+platforms:
+- windows
+collector:
+  type: manual
+  notes: No public earnings API known. Detected on computers by the host agent (app/host_detect.py).
+payout:
+  model: unknown
+  notes: 'Not yet determined: CashPilot has not checked yet where this service keeps your earnings.'
+disclosure:
+  sells: Hash power
+  third_party_traffic: No. It mines; it does not route traffic.
+  data_collected: Account details, IP address, device and uptime data. The client is closed source.
+  isp_risk: Depends on what the provider routes through your connection; not documented.
+  account_rules: Not reviewed.
+# Where the app or extension shows up on a computer (app/host_detect.py).
+detect:
+  windows:
+    processes:
+    - NiceHashQuickMiner
+    - excavator
+    - NiceHash Miner
+    installed:
+    - NiceHash
+rating:
+  reviewed_on: '2026-12-04'
+  verdicts:
+    payout_record: unknown
+    payout_terms: unknown
+    account_safety: unknown
+    terms_fit: fair
+    traffic_transparency: unknown
+    privacy: unknown
+    identity_checks: unknown
+    support: unknown
+    earnings_realism: unknown
+    longevity: unknown
+  notes:
+    payout_record: Added from the Windows/extension detection work; no payout of our own and no independent
+      payout reports checked yet.
+    payout_terms: Terms not reviewed yet.
+    account_safety: No reports checked either way.
+    terms_fit: Own app or extension, CashPilot cannot deploy or update it
+    traffic_transparency: Not reviewed.
+    privacy: Closed-source client; privacy policy not reviewed.
+    identity_checks: Not documented on the pages we read.
+    support: No pattern found.
+    earnings_realism: Not measured.
+    longevity: Not checked.
+  cons:
+  - text: 'CashPilot does not run NiceHash QuickMiner: you use the provider''s own app or extension, so
+      CashPilot can only detect it with the host agent, not deploy or update it.'
+    criterion: terms_fit
+    kind: our_experience
+    source: https://github.com/NekoSuneProjectsForks/CashPilot/blob/main/services/mining/nicehash.yml
+    checked_on: '2026-12-04'

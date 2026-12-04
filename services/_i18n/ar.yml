@@ -3586,3 +3586,621 @@ kryptex-nexa.rating.cons.0.text:
 kryptex-tari-cuckaroo29.rating.cons.0.text:
   text: تُعدّ برنامج التعدين وتشغّله خارج CashPilot.
   source: b01c87234b98
+bless.description:
+  text: "Bless is a shared-computer network that runs small compute jobs on everyday devices. Contributors run the Bless browser extension or its desktop node and earn TIME, which Bless says is redeemable for its BLESS token."
+  source: "102b80c9cd1a"
+bless.short_description:
+  text: "Browser/desktop compute node - earns TIME for BLESS"
+  source: "dbac44f3fde1"
+bless.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+bless.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+bless.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+bless.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+bless.disclosure.sells:
+  text: "Compute"
+  source: "cedc516df056"
+bless.disclosure.third_party_traffic:
+  text: "Unknown. Bless runs other people's compute jobs on your device; it does not say whose."
+  source: "0a4d0fd4311d"
+bless.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+bless.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+bless.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+bless.rating.cons.0.text:
+  text: "CashPilot does not run Bless: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "fc3d84dd902b"
+castarsdk.description:
+  text: "CastarSDK is a bandwidth-monetisation SDK that pays its account holders for the idle bandwidth of the devices running it. A community Docker image runs the SDK headless with your app key, so a server can earn without a desktop app."
+  source: "e33a2b386702"
+castarsdk.short_description:
+  text: "Bandwidth sharing SDK - headless Docker client with an app key"
+  source: "1144aa81a194"
+castarsdk.docker.env.APPKEY.label:
+  text: "App key"
+  source: "e9ba76956424"
+castarsdk.docker.env.APPKEY.description:
+  text: "Your CastarSDK key from the CastarSDK dashboard. The container exits without it."
+  source: "2ec9bf2f39d4"
+castarsdk.earnings.notes:
+  text: "Pays per device; amounts not measured."
+  source: "a079199494e1"
+castarsdk.payment.frequency:
+  text: "On request"
+  source: "be820103712e"
+castarsdk.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+castarsdk.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+castarsdk.disclosure.sells:
+  text: "Bandwidth"
+  source: "bec749e6fb9e"
+castarsdk.disclosure.third_party_traffic:
+  text: "Yes. Customers of the SDK's proxy network route traffic through your IP."
+  source: "53b8c558571d"
+castarsdk.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+castarsdk.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+castarsdk.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+depined.description:
+  text: "DePINed's widget extension uses small amounts of unused bandwidth and computer resources for AI start-ups on its network, and earns DePINed rewards."
+  source: "5b05bb842341"
+depined.short_description:
+  text: "Bandwidth/compute extension - earns DePINed points"
+  source: "93f80422d44e"
+depined.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+depined.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+depined.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+depined.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+depined.disclosure.sells:
+  text: "Bandwidth"
+  source: "bec749e6fb9e"
+depined.disclosure.third_party_traffic:
+  text: "Yes. The extension uses your bandwidth for the network's AI customers."
+  source: "deed468b938e"
+depined.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+depined.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+depined.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+depined.rating.cons.0.text:
+  text: "CashPilot does not run DePINed: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "472ec4d383f0"
+despeed.description:
+  text: "DeSpeed builds a crowd-sourced internet-speed map. Its validator browser extension runs speed tests from your connection and earns rewards for them."
+  source: "9c1cec55bd63"
+despeed.short_description:
+  text: "Speed-test validator extension - earns DeSpeed rewards"
+  source: "1ee6313d834b"
+despeed.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+despeed.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+despeed.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+despeed.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+despeed.disclosure.sells:
+  text: "Speed-test measurements"
+  source: "857897ac7cd3"
+despeed.disclosure.third_party_traffic:
+  text: "No. It measures your connection's speed; it is not documented to route other people's traffic."
+  source: "eff5c8d81db4"
+despeed.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+despeed.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+despeed.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+despeed.rating.cons.0.text:
+  text: "CashPilot does not run DeSpeed: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "a924e52a6e3a"
+distribute-ai.description:
+  text: "Distribute.ai runs AI inference on idle CPUs and GPUs. Its desktop app (Windows, macOS, Linux) or browser extension takes inference jobs in the background and earns rewards toward the DIS token."
+  source: "1a1842c2b920"
+distribute-ai.short_description:
+  text: "AI inference on idle CPU/GPU - desktop app or extension"
+  source: "98835ed22045"
+distribute-ai.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+distribute-ai.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+distribute-ai.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+distribute-ai.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+distribute-ai.disclosure.sells:
+  text: "Compute (AI inference)"
+  source: "05341a478e49"
+distribute-ai.disclosure.third_party_traffic:
+  text: "Unknown. Runs other people's inference jobs; whose is not documented."
+  source: "b5441de776bd"
+distribute-ai.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+distribute-ai.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+distribute-ai.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+distribute-ai.rating.cons.0.text:
+  text: "CashPilot does not run Distribute.ai: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "3899338bf90d"
+functor.description:
+  text: "Functor Network's Chrome extension turns the browser into a light node that helps carry automated cross-chain transactions, earning Functor rewards."
+  source: "db27b7098af6"
+functor.short_description:
+  text: "Browser light node - earns Functor rewards"
+  source: "5342f0598181"
+functor.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+functor.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+functor.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+functor.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+functor.disclosure.sells:
+  text: "Light-node work"
+  source: "2535e7c93a32"
+functor.disclosure.third_party_traffic:
+  text: "No. A light node for transactions; not documented to route other people's web traffic."
+  source: "ff6b87b85750"
+functor.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+functor.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+functor.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+functor.rating.cons.0.text:
+  text: "CashPilot does not run Functor Network: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "bf8c94340642"
+gaea.description:
+  text: "Gaea is a decentralised AI project that clusters idle network resources. Its browser extension shares those resources and earns Gaea rewards."
+  source: "4fbd21adf449"
+gaea.short_description:
+  text: "Resource-sharing extension for AI data - earns Gaea rewards"
+  source: "bcd3ada16a6b"
+gaea.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+gaea.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+gaea.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+gaea.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+gaea.disclosure.sells:
+  text: "Bandwidth"
+  source: "bec749e6fb9e"
+gaea.disclosure.third_party_traffic:
+  text: "Unknown. The provider does not say who uses the shared resource."
+  source: "6d5ff6d1bdba"
+gaea.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+gaea.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+gaea.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+gaea.rating.cons.0.text:
+  text: "CashPilot does not run Gaea: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "f0ea7495e7ef"
+gaimin.description:
+  text: "GAIMIN's Windows launcher monetises a gaming PC's spare GPU (Compute mode) and spare storage (Core mode) on the gaimin.cloud network, paying in GMRX tokens."
+  source: "eef1833cc007"
+gaimin.short_description:
+  text: "Windows GPU/storage monetisation for gamers - earns GMRX"
+  source: "8a8372e8a6e5"
+gaimin.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+gaimin.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+gaimin.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+gaimin.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+gaimin.disclosure.sells:
+  text: "GPU compute and storage"
+  source: "345c5731ffef"
+gaimin.disclosure.third_party_traffic:
+  text: "No. It runs compute jobs and stores data; not documented to route web traffic."
+  source: "78631d5f616b"
+gaimin.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+gaimin.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+gaimin.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+gaimin.rating.cons.0.text:
+  text: "CashPilot does not run GAIMIN: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "14f560767fe7"
+heisenberg.description:
+  text: "The Heisenberg Node is a desktop app (Windows, macOS, Linux) that lends idle CPU to Heisenberg's AI data agents and earns Heisenberg Points."
+  source: "ac41676cd480"
+heisenberg.short_description:
+  text: "Idle CPU for AI data agents - earns points"
+  source: "124c069f0a90"
+heisenberg.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+heisenberg.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+heisenberg.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+heisenberg.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+heisenberg.disclosure.sells:
+  text: "Compute"
+  source: "cedc516df056"
+heisenberg.disclosure.third_party_traffic:
+  text: "Unknown. Runs jobs for its data agents; not documented further."
+  source: "e1527a6b47be"
+heisenberg.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+heisenberg.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+heisenberg.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+heisenberg.rating.cons.0.text:
+  text: "CashPilot does not run Heisenberg: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "e6f842886280"
+hivello.description:
+  text: "Hivello is a DePIN aggregator: one desktop app (Windows, macOS, Linux) that runs several DePIN networks on your idle CPU, GPU, bandwidth and storage, and pays in their tokens plus HVLO points."
+  source: "3d7887cf7c49"
+hivello.short_description:
+  text: "DePIN aggregator desktop app - several networks in one"
+  source: "bf3f5ab5c852"
+hivello.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+hivello.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+hivello.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+hivello.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+hivello.disclosure.sells:
+  text: "Bandwidth, compute and storage across several DePIN networks"
+  source: "3481b16ea022"
+hivello.disclosure.third_party_traffic:
+  text: "Yes. Some of the networks it runs route traffic through your connection."
+  source: "90f316237bc3"
+hivello.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+hivello.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+hivello.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+hivello.rating.cons.0.text:
+  text: "CashPilot does not run Hivello: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "7562df63c229"
+kaisar.description:
+  text: "Kaisar is building a compute network. Its ZeroNode browser extension reports device uptime, location and device type and earns points toward Kaisar rewards."
+  source: "8cac5fa76416"
+kaisar.short_description:
+  text: "Uptime/device extension - earns Kaisar points"
+  source: "dc7922630a31"
+kaisar.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+kaisar.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+kaisar.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+kaisar.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+kaisar.disclosure.sells:
+  text: "Device uptime and metrics"
+  source: "e4d26df78ff3"
+kaisar.disclosure.third_party_traffic:
+  text: "No. The extension reports device metrics; it is not documented to route other people's traffic."
+  source: "2a7f6334b941"
+kaisar.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+kaisar.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+kaisar.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+kaisar.rating.cons.0.text:
+  text: "CashPilot does not run Kaisar: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "41948b6a94df"
+meshchain.description:
+  text: "MeshChain is a decentralised compute network. Its MeshNode browser extension joins the network from your browser and earns MCC rewards."
+  source: "efd953e08778"
+meshchain.short_description:
+  text: "Browser compute node - earns MCC"
+  source: "bf3a6b483f79"
+meshchain.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+meshchain.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+meshchain.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+meshchain.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+meshchain.disclosure.sells:
+  text: "Compute"
+  source: "cedc516df056"
+meshchain.disclosure.third_party_traffic:
+  text: "Unknown. Not documented."
+  source: "ba6470dda51e"
+meshchain.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+meshchain.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+meshchain.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+meshchain.rating.cons.0.text:
+  text: "CashPilot does not run MeshChain: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "f91429125b33"
+nicehash.description:
+  text: "NiceHash QuickMiner is NiceHash's Windows miner. It rents your GPU's (and optionally CPU's) hash power to NiceHash buyers and pays in Bitcoin to your NiceHash wallet."
+  source: "823def3cf463"
+nicehash.short_description:
+  text: "Windows GPU/CPU miner - paid in BTC"
+  source: "9649c60cfeca"
+nicehash.earnings.notes:
+  text: "Depends on GPU, power price and hashrate market."
+  source: "0c044678c9d3"
+nicehash.payment.frequency:
+  text: "Daily payouts to the NiceHash wallet"
+  source: "4645232fe5f9"
+nicehash.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+nicehash.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+nicehash.disclosure.sells:
+  text: "Hash power"
+  source: "cdaafabc88e9"
+nicehash.disclosure.third_party_traffic:
+  text: "No. It mines; it does not route traffic."
+  source: "8d70ab893980"
+nicehash.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+nicehash.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+nicehash.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+nicehash.rating.cons.0.text:
+  text: "CashPilot does not run NiceHash QuickMiner: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "48d4d7af63ee"
+openloop.description:
+  text: "OpenLoop is a decentralised bandwidth network. Its Sentry Node browser extension shares unused bandwidth for AI data collection and earns points toward OpenLoop token rewards."
+  source: "4c9e250ed248"
+openloop.short_description:
+  text: "Bandwidth sharing extension - earns OpenLoop points"
+  source: "5b88cc28a635"
+openloop.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+openloop.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+openloop.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+openloop.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+openloop.disclosure.sells:
+  text: "Bandwidth"
+  source: "bec749e6fb9e"
+openloop.disclosure.third_party_traffic:
+  text: "Yes. The extension shares your connection for large-scale data collection."
+  source: "c505ae7406a8"
+openloop.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+openloop.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+openloop.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+openloop.rating.cons.0.text:
+  text: "CashPilot does not run OpenLoop: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "0c7cf6d34046"
+packetsdk.description:
+  text: "PacketSDK is a bandwidth-monetisation SDK for app developers that pays for the idle bandwidth of the devices running it. A community Docker image runs it headless with your app key."
+  source: "8ff6cf293542"
+packetsdk.short_description:
+  text: "Bandwidth sharing SDK - headless Docker client with an app key"
+  source: "1144aa81a194"
+packetsdk.docker.env.APPKEY.label:
+  text: "App key"
+  source: "e9ba76956424"
+packetsdk.docker.env.APPKEY.description:
+  text: "Your PacketSDK key from the PacketSDK dashboard."
+  source: "5785a5a4dbd4"
+packetsdk.earnings.notes:
+  text: "Pays per device; amounts not measured."
+  source: "a079199494e1"
+packetsdk.payment.frequency:
+  text: "On request"
+  source: "be820103712e"
+packetsdk.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+packetsdk.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+packetsdk.disclosure.sells:
+  text: "Bandwidth"
+  source: "bec749e6fb9e"
+packetsdk.disclosure.third_party_traffic:
+  text: "Yes. Customers of the SDK's network route traffic through your IP."
+  source: "917da669a9bb"
+packetsdk.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+packetsdk.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+packetsdk.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+streamr.description:
+  text: "Streamr is a peer-to-peer real-time data network. Operators run the streamr/node Docker image, stake DATA on an Operator contract, and earn DATA from Sponsorships. It needs a DATA stake and the node's config wizard, so CashPilot tracks it rather than deploying it."
+  source: "63a40b3f51c3"
+streamr.short_description:
+  text: "Real-time data relay node - stake DATA, earn DATA"
+  source: "9f40a73231f0"
+streamr.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+streamr.payment.frequency:
+  text: "Continuous from Sponsorships"
+  source: "4a37aabc3115"
+streamr.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+streamr.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+streamr.disclosure.sells:
+  text: "Bandwidth for data relay"
+  source: "c8ff3a69bda4"
+streamr.disclosure.third_party_traffic:
+  text: "Yes. The node relays other publishers' data streams."
+  source: "a315d1e66cb0"
+streamr.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+streamr.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+streamr.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+streamr.rating.cons.0.text:
+  text: "CashPilot does not run Streamr: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "b853994573a2"
+toggle.description:
+  text: "Toggle runs a browser extension that contributes to its AI network and earns points toward future Toggle rewards."
+  source: "c7c7c85e0d50"
+toggle.short_description:
+  text: "AI network extension - earns Toggle points"
+  source: "f1968b64231b"
+toggle.earnings.notes:
+  text: "Points or token rewards; real value depends on future distributions."
+  source: "504c5a393ff7"
+toggle.payment.frequency:
+  text: "Airdrop / points"
+  source: "6229f4f71a62"
+toggle.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+toggle.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+toggle.disclosure.sells:
+  text: "Bandwidth"
+  source: "bec749e6fb9e"
+toggle.disclosure.third_party_traffic:
+  text: "Unknown. The provider does not say who uses the shared resource."
+  source: "6d5ff6d1bdba"
+toggle.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+toggle.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+toggle.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+toggle.rating.cons.0.text:
+  text: "CashPilot does not run Toggle: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
+  source: "f0c38b2046a9"

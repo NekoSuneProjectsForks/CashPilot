@@ -2038,6 +2038,14 @@ const CP = (() => {
         const st = copyState(inst);
         if (st === 'ok') continue;
         const where = inst.node === 'local' ? t('app.attn.local') : (boxName[String(inst.worker_id)] || inst.node);
+        if (inst.is_host_app) {
+          // A desktop app or browser extension found on a computer
+          // (app/host_detect.py): only that computer can start it again.
+          items.push(st === 'unknown'
+            ? { level: 'unknown', tag: t('app.attn.tag.unknown'), what: svc.name, where, why: t('app.attn.host_unknown') }
+            : { level: 'fail', tag: t('app.attn.tag.not_running'), what: svc.name, where, why: inst.host_kind === 'extension' ? t('app.attn.host_ext_stopped') : t('app.attn.host_stopped') });
+          continue;
+        }
         if (inst.is_android) {
           // An app on a phone: CashPilot cannot start it, only the phone can.
           items.push(st === 'unknown'
@@ -2897,7 +2905,12 @@ const CP = (() => {
         const disabledAttr = iUnmanaged
           ? ` disabled title="${t('app.row.outside_title')}"`
           : (iNoDocker ? (inst.desktop_report_only ? ` disabled title="${t('app.row.report_only_title')}"` : t('app.row.no_docker_attr_html')) : '');
-        const subLabel = inst.is_android ? '' : escapeHtml(inst.container_name);
+        const subLabel = inst.is_android ? ''
+          : inst.is_host_app
+            ? escapeHtml((inst.host_browsers || []).length
+              ? t('app.row.host_extension_in', { browsers: inst.host_browsers.join(', ') })
+              : t('app.row.host_app'))
+            : escapeHtml(inst.container_name);
         // `|| '0'` would render an unmeasurable container as a confident 0%.
         // The endpoint sends null when the Docker stats call failed, and an em
         // dash is the only honest rendering of that (CashPilot-zdi).

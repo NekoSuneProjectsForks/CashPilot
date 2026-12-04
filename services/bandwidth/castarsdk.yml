@@ -1,0 +1,98 @@
+name: CastarSDK
+slug: castarsdk
+category: bandwidth
+status: active
+payout_unverified: true
+website: https://www.castarsdk.net
+description: CastarSDK is a bandwidth-monetisation SDK that pays its account holders for the idle bandwidth
+  of the devices running it. A community Docker image runs the SDK headless with your app key, so a server
+  can earn without a desktop app.
+short_description: Bandwidth sharing SDK - headless Docker client with an app key
+referral:
+  signup_url: https://www.castarsdk.net
+docker:
+  image: techroy23/docker-castarsdk@sha256:daf900cc7dac70e9ece3898b5900ff743deab1da323543baff9d0b869041ec27
+  official: false
+  platforms:
+  - linux/amd64
+  - linux/arm64
+  env:
+  - key: APPKEY
+    label: App key
+    required: true
+    secret: true
+    description: Your CastarSDK key from the CastarSDK dashboard. The container exits without it.
+  ports: []
+  volumes: []
+  command: ''
+  network_mode: ''
+requirements:
+  residential_ip: true
+  min_bandwidth: ''
+  gpu: false
+  min_storage: ''
+payment:
+  methods:
+  - crypto
+  minimum_payout: ''
+  currency: USD
+  frequency: On request
+earnings:
+  monthly_low: 0
+  monthly_high: 3
+  currency: USD
+  per: device
+  notes: Pays per device; amounts not measured.
+cashout:
+  method: redirect
+  dashboard_url: https://www.castarsdk.net
+  min_amount: null
+  currency: USD
+  notes: Check the provider's dashboard for how and when rewards can be claimed.
+platforms:
+- docker
+- windows
+- android
+collector:
+  type: manual
+  notes: No public earnings API known. Detected on computers by the host agent (app/host_detect.py).
+payout:
+  model: unknown
+  notes: 'Not yet determined: CashPilot has not checked yet where this service keeps your earnings.'
+disclosure:
+  sells: Bandwidth
+  third_party_traffic: Yes. Customers of the SDK's proxy network route traffic through your IP.
+  data_collected: Account details, IP address, device and uptime data. The client is closed source.
+  isp_risk: Depends on what the provider routes through your connection; not documented.
+  account_rules: Not reviewed.
+# Where the app or extension shows up on a computer (app/host_detect.py).
+detect:
+  windows:
+    processes:
+    - CastarSdk
+    - castarsdk
+rating:
+  reviewed_on: '2026-12-04'
+  verdicts:
+    payout_record: unknown
+    payout_terms: unknown
+    account_safety: unknown
+    terms_fit: unknown
+    traffic_transparency: unknown
+    privacy: unknown
+    identity_checks: unknown
+    support: unknown
+    earnings_realism: unknown
+    longevity: unknown
+  notes:
+    payout_record: Added from the Windows/extension detection work; no payout of our own and no independent
+      payout reports checked yet.
+    payout_terms: Terms not reviewed yet.
+    account_safety: No reports checked either way.
+    terms_fit: Runs through a third-party image; the provider's terms were not checked for containers.
+    traffic_transparency: Not reviewed.
+    privacy: Closed-source client; privacy policy not reviewed.
+    identity_checks: Not documented on the pages we read.
+    support: No pattern found.
+    earnings_realism: Not measured.
+    longevity: Not checked.
