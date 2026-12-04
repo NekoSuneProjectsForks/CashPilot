@@ -83,6 +83,8 @@ See [how Salad calculates earnings](https://support.salad.com/faq/jobs/how-much-
 | Coin or service | Hardware and platform | Setup |
 | --- | --- | --- |
 | Monero (XMR) | CPU RandomX on Windows or Linux; CashPilot also has an XMRig Docker service. | [Monero mining](https://web.getmonero.org/get-started/mining/) · [XMRig](https://xmrig.com/docs/miner) · [CashPilot setup](guides/xmrig.md) |
+| Verus (VRSC) | CPU mining, including supported ARM devices. Verify that the pool and miner support the current protocol before running a Pi benchmark. | [Mining guide](https://verus.io/mining) · [Mandatory 1.3 network update](https://github.com/VerusCoin/VerusCoin/releases/tag/v1.3.0) |
+| Raptoreum (RTM) | GhostRider CPU mining. Compare accepted shares and wall power with RandomX on the same machine. | [Official downloads](https://raptoreum.com/downloads/) |
 | Tari (XTM) | Check CPU RandomX and GPU pool options separately. Tari Universe is a desktop option, and the CashPilot catalog includes pool entries. | [Official downloads](https://tari.com/downloads) · [Kryptex pool listings](https://pool.kryptex.com/en) |
 | Ravencoin (RVN) | GPU KAWPOW on Windows or Linux with a compatible miner. Check free VRAM for the current DAG before testing an older GPU. | [Project pool list](https://ravencoin.org/pools/) · [CashPilot guide](guides/kryptex-ravencoin.md) |
 | Ergo (ERG) | GPU Autolykos. Compare accepted shares and wall power with KAWPOW on the same GPU. | [Ergo project](https://ergoplatform.org/en/get-erg/) · [Windows and Linux pool steps](https://pool.kryptex.com/en/erg) |
