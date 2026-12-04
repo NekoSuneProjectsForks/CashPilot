@@ -163,6 +163,65 @@ This uses Dockge's existing authenticated browser editor and deploys as an
 external Compose stack. Host networking uses the Linux host's network
 directly. Check the configured bind addresses and firewall before starting.
 
+#### Presync a fresh witness volume
+
+Use the **witness** snapshot for the Docker host's architecture. The original
+Blurt 0.9.1 announcement linked these archives:
+
+- [AMD64 witness archive](https://blurt-chain.s3.nl-ams.scw.cloud/witness-0.9.1-amd64-latest.tar.lz4)
+- [ARM64 witness archive](https://blurt-chain.s3.nl-ams.scw.cloud/witness-0.9.1-arm64-latest.tar.lz4)
+
+Both supplied URLs returned HTTP 404 (`NoSuchBucket`) on 4 December 2026.
+Use a current witness snapshot URL from a trusted Blurt operator, or let a
+fresh witness sync from the network. The `RPC-...` archive is for an RPC node.
+
+On the Linux Docker host, create the external volume if this is a new
+witness. Keep the witness stopped while extracting. On a standard Docker
+install the location is `/var/lib/docker/volumes/blurtd/_data`. The example
+asks Docker for the mount point so it also works with a different Docker data
+root. Run it in Bash after replacing the URL with a working snapshot for the
+correct architecture.
+
+```bash
+(
+  set -euo pipefail
+
+  snapshot_url='https://REPLACE-WITH-VERIFIED-HOST/witness-0.9.1-arm64-latest.tar.lz4'
+  # For AMD64, use the AMD64 witness archive instead.
+  case "$snapshot_url" in
+    *REPLACE-WITH-VERIFIED-HOST*) echo "Set snapshot_url first." >&2; exit 1 ;;
+  esac
+  wget --spider -q "$snapshot_url" || {
+    echo "Witness snapshot is unavailable." >&2
+    exit 1
+  }
+
+  data_dir="$(docker volume inspect --format '{{ .Mountpoint }}' blurtd)"
+  running="$(docker ps -q --filter volume=blurtd)"
+  if [ -n "$running" ]; then
+    echo "Stop containers using blurtd before restoring." >&2
+    exit 1
+  fi
+
+  existing="$(sudo find "$data_dir" -mindepth 1 -maxdepth 1 -print -quit)"
+  if [ -n "$existing" ]; then
+    echo "Refusing to extract into a non-empty blurtd volume." >&2
+    exit 1
+  fi
+
+  wget --show-progress -qO- "$snapshot_url" \
+    | lz4 -dc \
+    | sudo tar -x --keep-old-files -C "$data_dir"
+)
+```
+
+If extraction is interrupted, the destination may be partially populated. Use
+a separate empty volume for another attempt and preserve any existing witness
+data. Keep the stack's own `config.ini` outside the archive. Start the witness
+after extraction succeeds, check its logs, and wait for it to reach the chain
+head before re-enabling block signing. When upgrading a synced witness in
+place, keep its current volume and skip the snapshot import.
+
 ZENZO (ZNZ) remains unverified for deployment. Its
 [legacy core repository](https://github.com/ZENZO-Ecosystem/ZENZO-Core-Archive)
 and [preview token listing](https://coinmarketcap.com/currencies/zenzo/) do
