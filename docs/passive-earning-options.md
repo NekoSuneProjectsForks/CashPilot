@@ -103,6 +103,7 @@ against the same device's storage or bandwidth earnings.
 
 | Option | Requirements | Operator reference |
 | --- | --- | --- |
+| Blurt Witness | A synced witness node and an account with a registered signing key. Rewards depend on being scheduled to produce blocks. | [Docker and browser editor](#blurt-witness-in-dockge) · [Live chain](https://blurtscan.com/) |
 | Dash masternode | 1,000 DASH collateral for a standard masternode. | [Setup](https://docs.dash.org/en/stable/docs/user/masternodes/setup.html) · [Core releases](https://github.com/dashpay/dash/releases) |
 | Firo masternode | 1,000 FIRO collateral. Use the current Core release. | [Masternode FAQ](https://firo.org/about/faq/index.html) · [Core releases](https://github.com/firoorg/firo/releases) |
 | PIVX masternode | 10,000 PIV collateral and a Linux node controlled from a separate wallet. | [Setup](https://docs.pivx.org/masternodes/masternodes) · [Chain explorer](https://explorer.duddino.com/) |
@@ -113,6 +114,54 @@ against the same device's storage or bandwidth earnings.
 | Akash provider | Kubernetes operations, a domain, and capacity to lease. Revenue depends on leases. | [Provider setup](https://akash.network/docs/providers/intro/) |
 | WeatherXM | Compatible weather station and eligible data. Rewards are WXM on Arbitrum One. | [Reward rules](https://docs.weatherxm.com/rewards/reward-mechanism) |
 | onocoy | Compatible GNSS receiver and antenna. ONO rewards depend on station quality and location. | [CashPilot guide](guides/onocoy.md) · [Hardware requirements](https://docs.onocoy.com/documentation/3.-become-a-miner/1.-get-a-station) |
+
+### Blurt Witness in Dockge
+
+The [Blurt explorer](https://blurtscan.com/) showed recent signed blocks on
+4 December 2026. The [upstream witness image](https://gitlab.com/blurt/blurt)
+publishes native Linux AMD64 and ARM64 builds. The following stack pins the
+checked image index and preserves the external `blurtd` chain data volume.
+
+```yaml
+services:
+  witness:
+    image: registry.gitlab.com/blurt/blurt/witness:latest@sha256:e2bb0d44bca0fbf2477cea922151d1a3149a9debdd4f8b0501efea66132df556
+    container_name: blurtd
+    network_mode: host
+    logging:
+      driver: local
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: ./config.ini
+        target: /config.ini
+        bind:
+          create_host_path: false
+      - blurtd:/blurtd
+volumes:
+  blurtd:
+    external: true
+    name: blurtd
+```
+
+1. Place your working witness `config.ini` in the stack directory before
+   deploying. Use your existing external `blurtd` volume. For a new witness
+   only, create it with `docker volume create blurtd`.
+2. Deploy through the [NekoSune Dockge fork](https://github.com/NekoSuneProjectsForks/dockge).
+   Open the witness service's **Files** page, browse to `/`, select
+   `config.ini`, edit the text and click **Save**. The writable bind mount
+   saves the edit to the host file. Only trusted witness operators should
+   have access to this stack. The file can contain the witness signing key.
+3. Restart the witness to apply settings and check its logs and sync status.
+   If the witness is stopped or crash-looping and **Files** cannot open it,
+   restore the previous config from the stack directory and start it again.
+   If a host-side editor replaces the file atomically, recreate only the
+   witness with `docker compose up -d --force-recreate witness` so Docker
+   binds the new file. The external volume remains attached.
+
+This uses Dockge's existing authenticated browser editor and deploys as an
+external Compose stack. Host networking uses the Linux host's network
+directly. Check the configured bind addresses and firewall before starting.
 
 ZENZO (ZNZ) remains unverified for deployment. Its
 [legacy core repository](https://github.com/ZENZO-Ecosystem/ZENZO-Core-Archive)
