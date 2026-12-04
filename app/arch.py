@@ -22,6 +22,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
+AMD64_PLATFORM = "linux/amd64"
+
 FAMILIES = frozenset({"amd64", "arm64", "arm"})
 
 #: What ``platform.machine()`` (Linux, macOS, Android) reports, folded to a family.
@@ -169,3 +171,15 @@ def image_for(docker_conf: dict[str, Any], machine: Any) -> str | None:
         return image
     override = by_arch.get(fam)
     return override.strip() if isinstance(override, str) and override.strip() else image
+
+
+def amd64_emulation_platform(docker_conf: dict[str, Any], image: str, machine: Any) -> str | None:
+    """Select AMD64 when the catalog declares it as the only build for this image."""
+    if (
+        docker_conf.get("image") == image
+        and {normalise_platform(p) for p in docker_conf.get("platforms") or []} == {"amd64"}
+        and family(machine) == "arm64"
+        and supports(docker_conf, machine) is False
+    ):
+        return AMD64_PLATFORM
+    return None

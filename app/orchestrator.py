@@ -52,7 +52,7 @@ except ImportError:
 
 logger = logging.getLogger(__name__)
 
-from app import gpu, layers, route_gate, secret_env, socket_policy, version  # noqa: E402
+from app import arch, gpu, layers, route_gate, secret_env, socket_policy, version  # noqa: E402
 from app.constants import (  # noqa: E402
     CASHPILOT_DEPLOYED,
     CONTAINER_PREFIX,
@@ -1251,13 +1251,21 @@ def _refuse_past(deadline: float, image: str) -> None:
 
 
 #: The check's pull running for each image, with when it began, so the next check joins it (_pull_until).
-_PULLS: dict[str, tuple[threading.Thread, dict[str, BaseException], float]] = {}
+_PULLS: dict[tuple[str, str | None], tuple[threading.Thread, dict[str, BaseException], float]] = {}
 _PULLS_LOCK = threading.Lock()
 #: A check's pull still running this long after it began is taken as stuck: the next check starts its own.
 _PULL_JOIN_SECONDS = 3600
 
 
-def _pull_until(client: Any, image: str, deadline: float, *, strict: bool = False) -> APIError | None:
+def _pull_until(
+    client: Any,
+    image: str,
+    deadline: float,
+    *,
+    strict: bool = False,
+    platform: str | None = None,
+    inspect_errors: bool = False,
+) -> APIError | None:
     """Pull ``image``, waiting no later than ``deadline``; the registry's refusal, if it refused.
 
     docker-py's pull has no overall deadline, only one per read, so a slow pull
@@ -1274,11 +1282,12 @@ def _pull_until(client: Any, image: str, deadline: float, *, strict: bool = Fals
 
     def pull() -> None:
         try:
-            if not strict:
+            if not strict and platform is None and not inspect_errors:
                 client.images.pull(image)
                 return
             repository, tag = docker.utils.parse_repository_tag(image)
-            for line in client.api.pull(repository, tag=tag or "latest", stream=True, decode=True):
+            platform_args = {"platform": platform} if platform else {}
+            for line in client.api.pull(repository, tag=tag or "latest", stream=True, decode=True, **platform_args):
                 if isinstance(line, dict) and line.get("error"):
                     raise APIError(str(line.get("error")))
         except BaseException as exc:  # noqa: BLE001 - handed to the deploy below
@@ -1289,14 +1298,15 @@ def _pull_until(client: Any, image: str, deadline: float, *, strict: bool = Fals
     # waits for that one rather than adding another thread beside it. One
     # running for an hour is stuck, and a new pull replaces it, so a stream
     # Docker never closes costs one thread an hour, not every later check.
+    pull_key = (image, platform)
     with _PULLS_LOCK:
-        running = _PULLS.get(image) if strict else None
+        running = _PULLS.get(pull_key) if strict else None
         if running is not None and running[0].is_alive() and time.monotonic() - running[2] < _PULL_JOIN_SECONDS:
             worker, outcome = running[0], running[1]
         else:
             worker = threading.Thread(target=pull, name=f"pull {image}", daemon=True)
             if strict:
-                _PULLS[image] = (worker, outcome, time.monotonic())
+                _PULLS[pull_key] = (worker, outcome, time.monotonic())
             worker.start()
     worker.join(max(0.0, deadline - time.monotonic()))
     if worker.is_alive():
@@ -1666,10 +1676,24 @@ def deploy_raw(
     # or a typo'd image must not cost the running container. And once the image
     # is here, what it would run as PID 1 is known, so an image that cannot run
     # under this worker's hardening is refused now, not left to loop.
+    docker_conf = _catalog_docker(slug)
+    machine = _docker_machine(client)
+    image_platform = arch.amd64_emulation_platform(docker_conf, image, machine)
+    by_arch = docker_conf.get("image_by_arch") or {}
+    # Separately tagged ARM builds can have incorrect image metadata (Traffmonetizer).
+    try_amd64 = machine == "arm64" and image not in by_arch.values()
     pull_error = None
     if not pulled:
         logger.info("Pulling image %s", image)
-        pull_error = _pull_until(client, image, deadline)
+        if image_platform:
+            pull_error = _pull_until(client, image, deadline, platform=image_platform)
+        elif try_amd64:
+            pull_error = _pull_until(client, image, deadline, inspect_errors=True)
+            if pull_error is not None and _missing_platform(pull_error):
+                image_platform = arch.AMD64_PLATFORM
+                pull_error = _pull_until(client, image, deadline, platform=image_platform)
+        else:
+            pull_error = _pull_until(client, image, deadline)
     if pull_error is not None:
         logger.warning("Failed to pull image %s: %s (trying local)", image, pull_error)
     try:
@@ -1682,6 +1706,10 @@ def deploy_raw(
         raise ContainerRuntimeError(
             t("err.orchestrator.not_available_worker_running_container", image=image, pull_error=pull_error or exc)
         ) from None
+    if try_amd64 and not image_platform and pulled_image.attrs.get("Architecture") == "amd64":
+        # Some Docker stores accept a single-architecture foreign image on the default pull.
+        image_platform = arch.AMD64_PLATFORM
+    platform_args = {"platform": image_platform} if image_platform else {}
     if expect_image and getattr(pulled_image, "id", "") != expect_image:
         raise ContainerRuntimeError(
             f"The tag {image} moved to another build after the check. Nothing changed; the next check tries it.", 409
@@ -1961,6 +1989,7 @@ def deploy_raw(
         # the operator's CASHPILOT_CONTAINER_RUNTIME applies instead.
         runtime=runtime or None,
         **resource_kwargs,
+        **platform_args,
     )
     if secrets_plan is not None:
         run_kwargs["mounts"] = [secret_env.mount(secrets_plan)]
@@ -2102,7 +2131,16 @@ def deploy_raw(
             ) from exc
         if conflict and (current := deploy_target(client, name)) is not None and current.id != expected_container:
             raise DeployTargetChanged(current.id) from None
-        raise _deploy_failure(exc, restored, slug) from exc
+        error = _deploy_failure(exc, restored, slug)
+        if image_platform and isinstance(exc, APIError):
+            reason = str(exc.explanation or exc).lower()
+            if "exec format error" in reason or ("exec " in reason and "no such file or directory" in reason):
+                raise ContainerRuntimeError(
+                    f"{error} Check that the Docker host can run {image_platform} containers "
+                    "using a working emulator (for example, QEMU with binfmt on ARM64 Linux).",
+                    error.status_code,
+                ) from exc
+        raise error from exc
     if gated:
         _mark_failed(name, False)
     old_image = str((getattr(replaced, "attrs", None) or {}).get("Image") or "") if replaced is not None else ""
@@ -2747,7 +2785,15 @@ def check_image(slug: str, timeout: float = 900) -> dict[str, Any]:
         return {"floating": False, "ref": ref}
     logger.info("Checking %s for a newer build of %s", slug, ref)
     try:
-        error = _pull_until(client, ref, time.monotonic() + timeout, strict=True)
+        deadline = time.monotonic() + timeout
+        error = _pull_until(client, ref, deadline, strict=True)
+        if (
+            error is not None
+            and _missing_platform(error)
+            and _docker_machine(client) == "arm64"
+            and ref not in (_catalog_docker(slug).get("image_by_arch") or {}).values()
+        ):
+            error = _pull_until(client, ref, deadline, strict=True, platform=arch.AMD64_PLATFORM)
     except PastDeadline:
         error = f"the pull took longer than {int(timeout)} s"
     if error is not None:
@@ -3066,6 +3112,20 @@ def _catalog_docker(slug: str) -> dict[str, Any]:
     svc = get_service(slug) if get_service else None
     docker_conf = (svc or {}).get("docker")
     return docker_conf if isinstance(docker_conf, dict) else {}
+
+
+def _docker_machine(client: Any) -> str | None:
+    """Use the daemon architecture, which can differ from the worker's."""
+    try:
+        return arch.family(client.version().get("Arch"))
+    except DockerException as exc:
+        logger.warning("Could not detect Docker host architecture: %s", exc)
+        return None
+
+
+def _missing_platform(error: APIError) -> bool:
+    reason = str(error.explanation or error).lower()
+    return "no matching manifest for linux/arm64" in reason or "no match for platform in manifest" in reason
 
 
 def _get_tty(slug: str) -> bool:

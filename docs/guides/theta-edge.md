@@ -44,9 +44,15 @@ Theta's compose file does), the data volume `theta-edge-data`, and ports 15888, 
 and 17935.
 
 The image is built for **amd64 only**. An ARM64 machine (Raspberry Pi 4/5, Apple
-Silicon) runs it under emulation, slower but it works: install QEMU's binfmt handlers
-once with `docker run --privileged --rm tonistiigi/binfmt --install amd64`. See
-[ARM](../arm.md). The deploy dialog warns about the missing ARM build; deploy anyway.
+Silicon) needs AMD64 emulation. CashPilot detects the Docker daemon's architecture
+and selects `linux/amd64` on ARM64 for the image pull and container creation. Compose
+exports also set the platform for ARM64 or when no target is specified.
+
+On ARM64 Linux, enable AMD64 emulation on the Docker host before deploying. If you
+use Dockge's emulation installer, it must target the same Docker daemon. Otherwise,
+you can register QEMU there with `docker run --privileged --rm tonistiigi/binfmt --install amd64`.
+See [ARM](../arm.md). If Docker reports an exec format error or cannot execute
+`/usr/bin/tini`, check the host's AMD64 emulation first.
 
 **Back up the data volume and the password.** The node's wallet key lives in the volume,
 locked by the password, and that wallet is where its TFUEL lands.

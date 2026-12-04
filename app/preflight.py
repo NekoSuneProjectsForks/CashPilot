@@ -202,7 +202,15 @@ def assess(
     fam = arch.family(machine)
     verdict_for_cpu = arch.supports(docker_conf, machine) if docker_conf.get("image") else None
     arch_checked = verdict_for_cpu is not None
-    if verdict_for_cpu is False:
+    if (image := docker_conf.get("image")) and arch.amd64_emulation_platform(docker_conf, image, machine):
+        findings.append(
+            {
+                "verdict": CHECK_YOURSELF,
+                "message": t("preflight.amd64_emulation_required", name=service.get("name", slug)),
+            }
+        )
+        verdicts.append(CHECK_YOURSELF)
+    elif verdict_for_cpu is False:
         have = arch.describe_builds(docker_conf)
         findings.append(
             {

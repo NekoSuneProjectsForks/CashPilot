@@ -160,6 +160,11 @@ def _service_to_compose(
         },
     }
 
+    # With no export target, make the file portable by requesting the image's
+    # declared emulation platform. An explicit native target uses Docker defaults.
+    if image_platform := arch_mod.amd64_emulation_platform(docker_conf, image, arch or "arm64"):
+        compose_svc["platform"] = image_platform
+
     # Hostname
     compose_svc["hostname"] = hostname or f"cashpilot-{slug}"
 
