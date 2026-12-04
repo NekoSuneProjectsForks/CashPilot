@@ -165,33 +165,31 @@ directly. Check the configured bind addresses and firewall before starting.
 
 #### Presync a fresh witness volume
 
-Use the **witness** snapshot for the Docker host's architecture. The original
-Blurt 0.9.1 announcement linked these archives:
+Use the **Witness** snapshot for the Docker host's architecture. Both
+replacement URLs responded to a range request on 4 December 2026.
 
-- [AMD64 witness archive](https://blurt-chain.s3.nl-ams.scw.cloud/witness-0.9.1-amd64-latest.tar.lz4)
-- [ARM64 witness archive](https://blurt-chain.s3.nl-ams.scw.cloud/witness-0.9.1-arm64-latest.tar.lz4)
+| Witness architecture | Blurt 0.9.1 snapshot | Compressed size |
+| --- | --- | --- |
+| ARM64 (64-bit Raspberry Pi, Apple Silicon) | [ARM64 Witness](https://blurt-chain.blurt.blog/witness-0.9.1-arm64-latest.tar.lz4) | 12.62 GB |
+| AMD64 (Intel and AMD x86-64) | [AMD64 Witness](https://blurt-chain.blurt.blog/witness-0.9.1-amd64-latest.tar.lz4) | 12.79 GB |
 
-Both supplied URLs returned HTTP 404 (`NoSuchBucket`) on 4 December 2026.
-Use a current witness snapshot URL from a trusted Blurt operator, or let a
-fresh witness sync from the network. The `RPC-...` archive is for an RPC node.
+The old Scaleway bucket returned HTTP 404. Allow enough disk space for the
+extracted chain data, which can exceed the listed compressed sizes.
 
 On the Linux Docker host, create the external volume if this is a new
 witness. Keep the witness stopped while extracting. On a standard Docker
 install the location is `/var/lib/docker/volumes/blurtd/_data`. The example
 asks Docker for the mount point so it also works with a different Docker data
-root. Run it in Bash after replacing the URL with a working snapshot for the
-correct architecture.
+root. Run it in Bash. The example uses ARM64. For AMD64, copy the AMD64
+Witness link into `snapshot_url`.
 
 ```bash
 (
   set -euo pipefail
 
   volume_name=blurtd
-  snapshot_url='https://REPLACE-WITH-VERIFIED-HOST/witness-0.9.1-arm64-latest.tar.lz4'
+  snapshot_url='https://blurt-chain.blurt.blog/witness-0.9.1-arm64-latest.tar.lz4'
   # For AMD64, use the AMD64 witness archive instead.
-  case "$snapshot_url" in
-    *REPLACE-WITH-VERIFIED-HOST*) echo "Set snapshot_url first." >&2; exit 1 ;;
-  esac
   wget --spider -q "$snapshot_url" || {
     echo "Blurt snapshot is unavailable." >&2
     exit 1
@@ -267,14 +265,22 @@ volumes:
 
 #### Presync a fresh RPC volume
 
-The supplied [AMD64 RPC 0.9.1 archive](https://blurt-chain.s3.nl-ams.scw.cloud/RPC-0.9.1-amd64-latest.tar.lz4)
-returned HTTP 404 (`NoSuchBucket`) on 4 December 2026. Use a working **RPC**
-snapshot for your Docker host architecture, or let the node sync from peers.
-An ARM64 witness snapshot is for the witness service.
+The [AMD64 RPC 0.9.1 snapshot](https://blurt-chain.blurt.blog/RPC-0.9.1-amd64-latest.tar.lz4)
+responded to a range request on 4 December 2026. It is 29.36 GB compressed.
+The old Scaleway URL and the equivalent ARM64 RPC URL returned HTTP 404.
+The ARM64 Witness archive is for the Witness service. On ARM64, sync the
+RPC node from peers if your RPC image supports the platform.
 
-To presync, run `docker volume create blurtrpc-data` and keep the RPC node
-stopped. Use the [streaming extraction example](#presync-a-fresh-witness-volume)
-with `volume_name=blurtrpc-data` and the working RPC archive URL. With Docker's
+To presync on AMD64, run `docker volume create blurtrpc-data` and keep the
+RPC node stopped. Use the [streaming extraction example](#presync-a-fresh-witness-volume)
+with these two settings:
+
+```bash
+volume_name=blurtrpc-data
+snapshot_url='https://blurt-chain.blurt.blog/RPC-0.9.1-amd64-latest.tar.lz4'
+```
+
+With Docker's
 default data root this writes to `/var/lib/docker/volumes/blurtrpc-data/_data`.
 Start RPC after the extraction succeeds. If you already have a dedicated
 RPC volume named `blurtd`, you can keep it by using that name consistently
