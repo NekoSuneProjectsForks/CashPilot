@@ -4204,3 +4204,69 @@ toggle.disclosure.account_rules:
 toggle.rating.cons.0.text:
   text: "CashPilot does not run Toggle: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it."
   source: "f0c38b2046a9"
+evolving-edge.description:
+  text: "Evolving Edge is a city-level CDN: an edge node caches and serves content to nearby users from spare storage and bandwidth and earns cash payments. US residents only. The official eecdn/ee-cdn-edge image (amd64 and arm64) runs from Evolving Edge's own compose file, which keeps the node's identity; you approve the device from a pairing code in its logs."
+  source: "cb4eb3cb4571"
+evolving-edge.short_description:
+  text: "City-level CDN edge node - cash payments, US only"
+  source: "9836990de9a8"
+evolving-edge.earnings.notes:
+  text: "Cash payments; rates are in the provider's docs and were not checked."
+  source: "ff95dbd68e93"
+evolving-edge.payment.frequency:
+  text: "Not documented"
+  source: "6d0ea8aeec37"
+evolving-edge.cashout.notes:
+  text: "Check the provider's dashboard for how and when rewards can be claimed."
+  source: "879217d30357"
+evolving-edge.payout.notes:
+  text: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  source: "8d61a71de590"
+evolving-edge.requirements.note:
+  text: "US residents only. Needs 2 CPU cores, 2 GB RAM and 10 GB free storage."
+  source: "950a5c40f112"
+evolving-edge.disclosure.sells:
+  text: "Bandwidth and storage (content caching)"
+  source: "b6b7772e15d7"
+evolving-edge.disclosure.third_party_traffic:
+  text: "No. It caches and serves CDN content; it is not documented to proxy other people's traffic."
+  source: "77a30c455941"
+evolving-edge.disclosure.data_collected:
+  text: "Account details, IP address, device and uptime data. The client is closed source."
+  source: "eefea588b3c9"
+evolving-edge.disclosure.isp_risk:
+  text: "Depends on what the provider routes through your connection; not documented."
+  source: "ab24154dc522"
+evolving-edge.disclosure.account_rules:
+  text: "Not reviewed."
+  source: "7ee2f0549d73"
+theta-edge.docker.env.EDGELAUNCHER_CONFIG_PATH.label:
+  text: "Config path"
+  source: "da62829f582a"
+theta-edge.docker.env.PASSWORD.label:
+  text: "Node password"
+  source: "8106a39f9fc5"
+theta-edge.docker.env.EDGELAUNCHER_CONFIG_PATH.description:
+  text: "Where the node keeps its keys and settings inside the container. Leave as is."
+  source: "56b96298c2e7"
+theta-edge.docker.env.PASSWORD.description:
+  text: "The password that encrypts this Edge Node's key. Keep it: the node's wallet and earnings are locked to it and to the data volume."
+  source: "6093e092b53b"
+theta-edge.docker.critical_volumes.0.holds:
+  text: "The Edge Node's encrypted key, which is its identity and holds its TFUEL. Deleting it loses the node and anything not yet withdrawn."
+  source: "d5e53b1dde17"
+theta-edge.collector.credential_hint:
+  text: "Your Edge Node's wallet address. On the machine running it: <b>curl -s -X POST -H 'Content-Type: application/json' --data '{\"jsonrpc\":\"2.0\",\"method\":\"edgecore.GetStatus\",\"params\":[],\"id\":1}' http://localhost:17888/rpc</b> and copy <b>result.address</b> (0x...). It is public and unlocks no funds."
+  source: "ce391846519b"
+wipter.docker.env.WIPTER_EMAIL.label:
+  text: "Wipter email"
+  source: "84129cf08409"
+wipter.docker.env.WIPTER_PASSWORD.label:
+  text: "Wipter password"
+  source: "83074d5610f2"
+wipter.docker.env.WIPTER_EMAIL.description:
+  text: "The email of your Wipter account."
+  source: "20d6d60911ae"
+wipter.docker.env.WIPTER_PASSWORD.description:
+  text: "Your Wipter password. The image types it into the app's login window."
+  source: "68baf296a04f"

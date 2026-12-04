@@ -1,0 +1,87 @@
+name: Evolving Edge
+slug: evolving-edge
+category: bandwidth
+status: active
+payout_unverified: true
+website: https://evolvingedge.ai
+description: 'Evolving Edge is a city-level CDN: an edge node caches and serves content to nearby users
+  from spare storage and bandwidth and earns cash payments. US residents only. The official eecdn/ee-cdn-edge
+  image (amd64 and arm64) runs from Evolving Edge''s own compose file, which keeps the node''s identity;
+  you approve the device from a pairing code in its logs.'
+short_description: City-level CDN edge node - cash payments, US only
+referral:
+  signup_url: https://evolvingedge.ai
+docker:
+  image: ''
+  platforms: []
+  env: []
+  ports: []
+  volumes: []
+  command: ''
+  network_mode: ''
+requirements:
+  residential_ip: true
+  min_bandwidth: ''
+  gpu: false
+  min_storage: ''
+  note: US residents only. Needs 2 CPU cores, 2 GB RAM and 10 GB free storage.
+payment:
+  methods:
+  - bank
+  minimum_payout: ''
+  currency: USD
+  frequency: Not documented
+earnings:
+  monthly_low: 0
+  monthly_high: 10
+  currency: USD
+  per: device
+  notes: Cash payments; rates are in the provider's docs and were not checked.
+cashout:
+  method: redirect
+  dashboard_url: https://portal.3dge.app
+  min_amount: null
+  currency: USD
+  notes: Check the provider's dashboard for how and when rewards can be claimed.
+platforms:
+- docker
+- linux
+collector:
+  type: manual
+  notes: No public earnings API known. Detected on computers by the host agent (app/host_detect.py).
+payout:
+  model: unknown
+  notes: 'Not yet determined: CashPilot has not checked yet where this service keeps your earnings.'
+disclosure:
+  sells: Bandwidth and storage (content caching)
+  third_party_traffic: No. It caches and serves CDN content; it is not documented to proxy other people's
+    traffic.
+  data_collected: Account details, IP address, device and uptime data. The client is closed source.
+  isp_risk: Depends on what the provider routes through your connection; not documented.
+  account_rules: Not reviewed.
+rating:
+  reviewed_on: '2026-12-04'
+  verdicts:
+    payout_record: unknown
+    payout_terms: unknown
+    account_safety: unknown
+    terms_fit: unknown
+    traffic_transparency: unknown
+    privacy: unknown
+    identity_checks: unknown
+    support: unknown
+    earnings_realism: unknown
+    longevity: unknown
+  notes:
+    payout_record: Added from the Windows/extension detection work; no payout of our own and no independent
+      payout reports checked yet.
+    payout_terms: Terms not reviewed yet.
+    account_safety: No reports checked either way.
+    terms_fit: Official image, run from the provider's own compose file; CashPilot tracks it but does
+      not deploy it.
+    traffic_transparency: Not reviewed.
+    privacy: Closed-source client; privacy policy not reviewed.
+    identity_checks: Not documented on the pages we read.
+    support: No pattern found.
+    earnings_realism: Not measured.
+    longevity: Not checked.

@@ -327,16 +327,16 @@ Geçerli olan dizini barındıran dosya sistemindeki boş alanı kontrol edin.
 
 ## Desteklenen hizmetler { #supported-services }
 
-CashPilot, altı kategoride etkin veya beta durumundaki **<!-- n:live -->81<!-- /n --> hizmeti** destekler:
+CashPilot, altı kategoride etkin veya beta durumundaki **<!-- n:live -->82<!-- /n --> hizmeti** destekler:
 
-- **Bant genişliği paylaşımı** (<!-- n:bandwidth -->21<!-- /n -->): pasif gelir için internet bant genişliğinizi paylaşın
+- **Bant genişliği paylaşımı** (<!-- n:bandwidth -->22<!-- /n -->): pasif gelir için internet bant genişliğinizi paylaşın
 - **DePIN** (<!-- n:depin -->27<!-- /n -->): merkeziyetsiz fiziksel altyapı ağları
 - **GPU işlem gücü** (<!-- n:compute -->10<!-- /n -->): GPU'nuzu yapay zeka ve işlem yükleri için kiraya verin
 - **Depolama** (<!-- n:storage -->3<!-- /n -->): merkeziyetsiz depolama ağlarında disk alanı paylaşın
 - **Madencilik** (<!-- n:mining -->19<!-- /n -->): bir madenci dağıtın veya bir havuzu ödeme adresine göre izleyin ([Madencilik](mining.md))
 - **Sensörler**: bir [onocoy istasyonundan](guides/onocoy.md) GNSS düzeltme verisi aktarın
 
-Bunlardan **<!-- n:docker -->33<!-- /n -->** tanesi Docker ile otomatik olarak dağıtılabilir ve yönetilebilir. Katalog ayrıca <!-- n:tracked -->44<!-- /n --> hizmeti de izler (<!-- n:extension -->30<!-- /n --> tarayıcı uzantısı, uygulama veya kendi yönettiğiniz düğüm, <!-- n:gpu -->10<!-- /n --> GPU düğümü, <!-- n:mining_pools -->4<!-- /n --> madencilik havuzu). CashPilot, bir toplayıcının bulunduğu yerlerde bunların bakiyelerini okur. Diğer <!-- n:manual_miners -->4<!-- /n --> madencilik kaydı harici kurulum kılavuzlarına ve sağlayıcı panolarına bağlantı verir.
+Bunlardan **<!-- n:docker -->35<!-- /n -->** tanesi Docker ile otomatik olarak dağıtılabilir ve yönetilebilir. Katalog ayrıca <!-- n:tracked -->43<!-- /n --> hizmeti de izler (<!-- n:extension -->29<!-- /n --> tarayıcı uzantısı, uygulama veya kendi yönettiğiniz düğüm, <!-- n:gpu -->10<!-- /n --> GPU düğümü, <!-- n:mining_pools -->4<!-- /n --> madencilik havuzu). CashPilot, bir toplayıcının bulunduğu yerlerde bunların bakiyelerini okur. Diğer <!-- n:manual_miners -->4<!-- /n --> madencilik kaydı harici kurulum kılavuzlarına ve sağlayıcı panolarına bağlantı verir.
 
 Kataloğun tamamına [Hizmet rehberleri](guides/index.md) bölümünden göz atın.
 

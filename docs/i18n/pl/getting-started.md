@@ -327,16 +327,16 @@ Sprawdź wolne miejsce w systemie plików, na którym leży właściwy katalog.
 
 ## Obsługiwane usługi { #supported-services }
 
-CashPilot obsługuje **<!-- n:live -->81<!-- /n --> usług**, aktywnych lub w wersji beta, w sześciu kategoriach:
+CashPilot obsługuje **<!-- n:live -->82<!-- /n --> usług**, aktywnych lub w wersji beta, w sześciu kategoriach:
 
-- **Udostępnianie przepustowości** (<!-- n:bandwidth -->21<!-- /n -->): udostępniaj przepustowość swojego internetu, aby uzyskać dochód pasywny
+- **Udostępnianie przepustowości** (<!-- n:bandwidth -->22<!-- /n -->): udostępniaj przepustowość swojego internetu, aby uzyskać dochód pasywny
 - **DePIN** (<!-- n:depin -->27<!-- /n -->): zdecentralizowane sieci infrastruktury fizycznej
 - **Moc obliczeniowa GPU** (<!-- n:compute -->10<!-- /n -->): wynajmuj swoje GPU do zadań AI i obliczeniowych
 - **Przestrzeń dyskowa** (<!-- n:storage -->3<!-- /n -->): udostępniaj miejsce na dysku w zdecentralizowanych sieciach przechowywania
 - **Kopanie** (<!-- n:mining -->19<!-- /n -->): wdróż koparkę albo śledź pulę po adresie wypłat ([Kopanie](mining.md))
 - **Czujniki**: przesyłaj dane korekcyjne GNSS ze [stacji onocoy](guides/onocoy.md)
 
-Spośród nich **<!-- n:docker -->33<!-- /n -->** można wdrażać i zarządzać nimi automatycznie przez Dockera. Katalog śledzi też <!-- n:tracked -->44<!-- /n --> (<!-- n:extension -->30<!-- /n --> rozszerzeń przeglądarki, aplikacji lub samodzielnie zarządzanych węzłów, <!-- n:gpu -->10<!-- /n --> węzłów GPU, <!-- n:mining_pools -->4<!-- /n --> pule wydobywcze). CashPilot odczytuje ich salda tam, gdzie istnieje kolektor. Kolejne <!-- n:manual_miners -->4<!-- /n --> pozycje dotyczące wydobycia zawierają linki do instrukcji zewnętrznej konfiguracji i paneli dostawców.
+Spośród nich **<!-- n:docker -->35<!-- /n -->** można wdrażać i zarządzać nimi automatycznie przez Dockera. Katalog śledzi też <!-- n:tracked -->43<!-- /n --> (<!-- n:extension -->29<!-- /n --> rozszerzeń przeglądarki, aplikacji lub samodzielnie zarządzanych węzłów, <!-- n:gpu -->10<!-- /n --> węzłów GPU, <!-- n:mining_pools -->4<!-- /n --> pule wydobywcze). CashPilot odczytuje ich salda tam, gdzie istnieje kolektor. Kolejne <!-- n:manual_miners -->4<!-- /n --> pozycje dotyczące wydobycia zawierają linki do instrukcji zewnętrznej konfiguracji i paneli dostawców.
 
 Pełny katalog przejrzysz w sekcji [Przewodniki po usługach](guides/index.md).
 

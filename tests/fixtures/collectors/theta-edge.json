@@ -1,0 +1,16 @@
+{
+  "currency": "TFUEL",
+  "fields": [
+    "state",
+    "amount"
+  ],
+  "note": "The collector reads app/onchain.balance('theta', address): eth_getBalance on https://eth-rpc-api.thetatoken.org/rpc (chain 361), wei / 1e18. Any state other than 'known' is an error, never 0. Sample is the onchain result shape, not a recorded live answer.",
+  "parsed": 12.5,
+  "sample": {
+    "state": "known",
+    "chain": "theta",
+    "symbol": "TFUEL",
+    "amount": "12.5"
+  },
+  "slug": "theta-edge"
+}

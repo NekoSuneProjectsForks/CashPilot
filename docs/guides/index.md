@@ -4,7 +4,7 @@
 
 Setup and configuration for every service CashPilot supports.
 
-**92 services** across 6 categories. The table is sortable — click a heading to reorder it.
+**93 services** across 6 categories. The table is sortable — click a heading to reorder it.
 
 !!! tip "Choosing what to run"
 
@@ -44,6 +44,7 @@ Setup and configuration for every service CashPilot supports.
 | [Earn.fm](earnfm.md) | Residential IP preferred | Docker | $15 | active |
 | [EarnApp](earnapp.md) | Residential IP | Docker | $10 | active |
 | [Ebesucher](ebesucher.md) | Residential IP | App only | $2 | active |
+| [Evolving Edge](evolving-edge.md) | Residential IP | App only | — | active |
 | [Honeygain](honeygain.md) | Residential IP | Docker | $20 | active |
 | [IdlePay](idlepay.md) | Residential IP preferred | Docker | $10 | beta |
 | [IPRoyal Pawns](iproyal.md) | Residential IP | Docker | $5 | active |
@@ -95,11 +96,11 @@ Setup and configuration for every service CashPilot supports.
 | [Sentinel dVPN](sentinel-dvpn.md) | 10 Mbps | App only | — | active |
 | [Streamr](streamr.md) | — | App only | — | active |
 | [Teneo Protocol](teneo.md) | Residential IP | App only | — | active |
-| [Theta Edge Node](theta-edge.md) | — | App only | — | active |
+| [Theta Edge Node](theta-edge.md) | — | Docker | — | active |
 | [Titan Network](titan.md) | Residential IP, Storage 50GB | App only | — | active |
 | [Toggle](toggle.md) | Residential IP | App only | — | active |
 | [Uprock](uprock.md) | Residential IP | App only | 250 UPT | active |
-| [Wipter](wipter.md) | Residential IP | App only | $20 | active |
+| [Wipter](wipter.md) | Residential IP | Docker | $20 | active |
 
 ## GPU Compute
 

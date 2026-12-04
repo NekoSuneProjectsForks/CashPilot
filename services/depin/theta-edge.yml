@@ -15,11 +15,33 @@ referral:
   program: false
 
 docker:
-  image: ""
-  platforms: []
-  env: []
-  ports: []
-  volumes: []
+  # Theta Labs' own headless Edge Node image. Built for amd64 only: an ARM64
+  # box runs it under emulation (binfmt/QEMU, see docs/arm.md), slower but it
+  # works. Pinned by digest; bump tag and digest together.
+  image: "thetalabsorg/edgelauncher_mainnet:latest@sha256:ad587ffbc52564df61fdde5e66293f9661d7f8df9161ee47ddadedbb006fe540"
+  official: true
+  platforms: [linux/amd64]
+  # The launcher waits on a terminal, as Theta's own compose file gives it.
+  tty: true
+  env:
+    - key: EDGELAUNCHER_CONFIG_PATH
+      label: "Config path"
+      required: true
+      secret: false
+      description: "Where the node keeps its keys and settings inside the container. Leave as is."
+      default: "/edgelauncher/data/mainnet"
+    - key: PASSWORD
+      label: "Node password"
+      required: true
+      secret: true
+      description: >-
+        The password that encrypts this Edge Node's key. Keep it: the node's
+        wallet and earnings are locked to it and to the data volume.
+  ports: ["15888:15888", "17888:17888", "17935:17935"]
+  volumes: ["theta-edge-data:/edgelauncher/data/mainnet"]
+  critical_volumes:
+    - target: "/edgelauncher/data/mainnet"
+      holds: "The Edge Node's encrypted key, which is its identity and holds its TFUEL. Deleting it loses the node and anything not yet withdrawn."
   command: ""
   network_mode: ""
 
@@ -40,7 +62,7 @@ earnings:
   monthly_high: 10
   currency: USD
   per: "node"
-  notes: "Desktop app only. Earnings depend on resources and location. Major partnerships, listed on all exchanges."
+  notes: "Docker (amd64; ARM64 under emulation) or the desktop app. Earnings depend on resources and location."
 
 cashout:
   method: manual
@@ -51,15 +73,33 @@ cashout:
   min_amount: null
   currency: TFUEL
 
-platforms: [windows, macos, linux]
+platforms: [docker, windows, macos, linux]
 
 collector:
-  type: manual
-  notes: "Desktop app shows earnings. No headless/Docker mode available."
+  type: api
+  # Rewards land in the node's wallet as work comes in, not every day.
+  quiet_days: 7
+  notes: >-
+    The node's wallet address comes from its RPC: POST edgecore.GetStatus to
+    http://<host>:17888/rpc answers result.address. The collector reads that
+    address's TFUEL balance on Theta mainnet with eth_getBalance through
+    https://eth-rpc-api.thetatoken.org/rpc (chain id 361), via app/onchain.py.
+  credential_hint: >-
+    Your Edge Node's wallet address. On the machine running it:
+    <b>curl -s -X POST -H 'Content-Type: application/json'
+    --data '{"jsonrpc":"2.0","method":"edgecore.GetStatus","params":[],"id":1}'
+    http://localhost:17888/rpc</b> and copy <b>result.address</b> (0x...). It is
+    public and unlocks no funds.
 
 payout:
-  model: unknown
-  notes: "Not yet determined: CashPilot has not checked yet where this service keeps your earnings."
+  # The node makes its own wallet on first start and is paid into it.
+  model: minted
+  chain: theta
+  address_source: collector
+  notes: >-
+    Rewards are TFUEL in the Edge Node's own wallet, whose key is in the data
+    volume and locked by the node password. Back both up before moving or
+    removing the node.
 
 # Provider rating: the verdicts behind the grade (method: services/_ratings.yml,
 # published at docs/ratings.md). The grade itself is computed, never written here.
@@ -69,7 +109,7 @@ rating:
     payout_record: unknown
     payout_terms: unknown
     account_safety: unknown
-    terms_fit: fair
+    terms_fit: unknown
     traffic_transparency: unknown
     privacy: unknown
     identity_checks: unknown
@@ -81,7 +121,7 @@ rating:
     payout_terms: Elite edge nodes need at least 10,000 TFUEL staked; we did not find the full payout
       terms.
     account_safety: No reports found.
-    terms_fit: Own desktop app, CashPilot cannot deploy or update it
+    terms_fit: Theta Labs publishes this Docker image itself; we did not find terms about running it in a container.
     traffic_transparency: Not documented on pages we read.
     privacy: Not reviewed.
     identity_checks: Not documented.
@@ -89,13 +129,6 @@ rating:
     earnings_realism: The only estimate we found is one forum post, below our user-reports threshold,
       and Theta's own pages give no per-node figure.
     longevity: Not checked on a primary source.
-  cons:
-  - text: 'CashPilot does not run Theta Edge: you use the provider''s own desktop app, so CashPilot cannot
-      deploy or update it for you. Its terms were not checked for containers.'
-    criterion: terms_fit
-    kind: our_experience
-    source: https://github.com/GeiserX/CashPilot/blob/main/services/depin/theta-edge.yml
-    checked_on: "2026-11-04"
 
 # Where the provider's own app or extension shows up on a computer
 # (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).

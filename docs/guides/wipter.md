@@ -40,17 +40,31 @@ Sign up at [Wipter](https://wipter.com/register?via=FB1373FBDA).
 
 <small>Referral link: the CashPilot maintainer may earn a commission from it.</small>
 
-### 2. Install the app
+### 2. Deploy it, or install the app
 
-Create the account with the link in step 1 before you open the app. Download the Wipter app for Windows, macOS, Linux or Android from [wipter.com](https://wipter.com), and sign in with your account. The app shares your bandwidth while it runs.
+Create the account with the link in step 1 first. Then either:
 
-### 3. CashPilot
+- **Docker:** pick Wipter in the catalog and enter your Wipter email and password. CashPilot runs a community image of the desktop app (amd64 and arm64).
+- **App:** download Wipter for Windows, macOS, Linux or Android from [wipter.com](https://wipter.com) and sign in. The [host agent](../host-agent.md) can then show it on the dashboard.
 
-There is no Docker image, so CashPilot cannot deploy Wipter. CashPilot has no earnings collector for it either; check your balance in the Wipter app.
+### 3. Earnings
+
+CashPilot has no earnings collector for Wipter; check your balance in the Wipter app.
 
 ## Docker Configuration
 
-None. The catalog has no Docker image for Wipter.
+- **Image:** `techroy23/docker-wipter` (community image, not made by Wipter)
+- **Platforms:** linux/amd64, linux/arm64
+
+It runs the Wipter desktop app on a virtual display and signs in with your account.
+It gets 2 GB of shared memory, which the Electron app needs.
+
+### Environment Variables
+
+| Variable | Label | Required | Secret | Description |
+|----------|-------|:--------:|:------:|-------------|
+| `WIPTER_EMAIL` | Wipter email | Yes | No | The email of your Wipter account |
+| `WIPTER_PASSWORD` | Wipter password | Yes | Yes | Typed into the app's login window by the image |
 
 ## Cashing out
 

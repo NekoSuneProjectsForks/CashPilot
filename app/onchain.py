@@ -108,6 +108,9 @@ CHAINS: dict[str, Chain] = {
         "bitcoin", "Bitcoin", "BTC", 8, "https://mempool.space/api", "esplora", hrp="bc", b58_versions=(0x00, 0x05)
     ),
     "kaspa": Chain("kaspa", "Kaspa", "KAS", 8, "https://api.kaspa.org", "kaspa"),
+    # Theta mainnet (chain id 361) through Theta Labs' own Ethereum RPC adaptor:
+    # eth_getBalance answers the TFUEL balance in wei. Theta Edge Node rewards.
+    "theta": Chain("theta", "Theta", "TFUEL", 18, "https://eth-rpc-api.thetatoken.org/rpc", "evm"),
 }
 PRIVATE_CHAINS = {
     "monero": ("XMR", "Reading a Monero balance needs a private view key. Check the balance in your wallet."),

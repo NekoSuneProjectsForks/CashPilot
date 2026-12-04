@@ -24,6 +24,14 @@ Two cases need help, and both are handled for you.
 
 **Providers with no build for your CPU.** Before a deploy, the preflight compares the worker's CPU with the entry's `platforms`, including the 32-bit ARM variant: a v7 board runs v5 and v6 builds, but a Pi Zero (v6) cannot run a v7 build, and the preflight knows the difference. If the provider publishes nothing for that CPU, the deploy dialog says so and explains that the container would die with `exec format error`. You can still deploy. That is the right call if your Docker runs foreign images under emulation (Docker Desktop with Rosetta, or binfmt with qemu). CashPilot cannot see the host's emulation setup from inside the worker container, so it does not claim to.
 
+To turn emulation on for amd64-only images (such as Theta's Edge Node) on an ARM64 Linux host, install QEMU's binfmt handlers once:
+
+```bash
+docker run --privileged --rm tonistiigi/binfmt --install amd64
+```
+
+They last until reboot unless your distribution persists them (`qemu-user-static` / `binfmt-support` packages do). Emulated containers use noticeably more CPU.
+
 ## Exporting a compose file for an ARM box
 
 The compose export has no worker to ask, so tell it the target:
