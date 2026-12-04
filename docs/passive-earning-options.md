@@ -267,9 +267,7 @@ volumes:
 
 The [AMD64 RPC 0.9.1 snapshot](https://blurt-chain.blurt.blog/RPC-0.9.1-amd64-latest.tar.lz4)
 responded to a range request on 4 December 2026. It is 29.36 GB compressed.
-The old Scaleway URL and the equivalent ARM64 RPC URL returned HTTP 404.
-The ARM64 Witness archive is for the Witness service. On ARM64, sync the
-RPC node from peers if your RPC image supports the platform.
+The old Scaleway URL returned HTTP 404. RPC snapshot setup currently covers AMD64.
 
 To presync on AMD64, run `docker volume create blurtrpc-data` and keep the
 RPC node stopped. Use the [streaming extraction example](#presync-a-fresh-witness-volume)
