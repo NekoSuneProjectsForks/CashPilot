@@ -327,16 +327,16 @@ Prüfe den freien Platz auf dem Dateisystem, das das zutreffende Verzeichnis ent
 
 ## Unterstützte Dienste { #supported-services }
 
-CashPilot unterstützt **<!-- n:live -->81<!-- /n --> Dienste**, die aktiv oder in der Beta sind, in sechs Kategorien:
+CashPilot unterstützt **<!-- n:live -->82<!-- /n --> Dienste**, die aktiv oder in der Beta sind, in sechs Kategorien:
 
-- **Bandbreite teilen** (<!-- n:bandwidth -->21<!-- /n -->): Teile deine Internet-Bandbreite für passives Einkommen
+- **Bandbreite teilen** (<!-- n:bandwidth -->22<!-- /n -->): Teile deine Internet-Bandbreite für passives Einkommen
 - **DePIN** (<!-- n:depin -->27<!-- /n -->): dezentrale physische Infrastrukturnetzwerke
 - **GPU-Rechenleistung** (<!-- n:compute -->10<!-- /n -->): Vermiete deine GPU für KI- und Rechenaufgaben
 - **Speicher** (<!-- n:storage -->3<!-- /n -->): Teile Festplattenplatz in dezentralen Speichernetzwerken
 - **Mining** (<!-- n:mining -->19<!-- /n -->): Stelle einen Miner bereit oder verfolge einen Pool anhand der Auszahlungsadresse ([Mining](mining.md))
 - **Sensoren**: Streame GNSS-Korrekturdaten von einer [onocoy-Station](guides/onocoy.md)
 
-Davon lassen sich **<!-- n:docker -->33<!-- /n -->** automatisch über Docker bereitstellen und verwalten. Der Katalog führt außerdem <!-- n:tracked -->44<!-- /n --> (<!-- n:extension -->30<!-- /n --> Browser-Erweiterungen, Apps oder selbst verwaltete Nodes, <!-- n:gpu -->10<!-- /n --> GPU-Nodes, <!-- n:mining_pools -->4<!-- /n --> Mining-Pools). CashPilot liest ihr Guthaben, wo ein Collector existiert. Für <!-- n:manual_miners -->4<!-- /n --> weitere Mining-Dienste verlinkt der Katalog Anleitungen für die externe Einrichtung und die Dashboards der Anbieter.
+Davon lassen sich **<!-- n:docker -->35<!-- /n -->** automatisch über Docker bereitstellen und verwalten. Der Katalog führt außerdem <!-- n:tracked -->43<!-- /n --> (<!-- n:extension -->29<!-- /n --> Browser-Erweiterungen, Apps oder selbst verwaltete Nodes, <!-- n:gpu -->10<!-- /n --> GPU-Nodes, <!-- n:mining_pools -->4<!-- /n --> Mining-Pools). CashPilot liest ihr Guthaben, wo ein Collector existiert. Für <!-- n:manual_miners -->4<!-- /n --> weitere Mining-Dienste verlinkt der Katalog Anleitungen für die externe Einrichtung und die Dashboards der Anbieter.
 
 Den vollständigen Katalog findest du im Abschnitt [Dienst-Anleitungen](guides/index.md).
 

@@ -48,6 +48,8 @@ CRYPTO_IDS: dict[str, str] = {
     # Mining pools that pay in Monero (SupportXMR).
     "XMR": "monero",
     "KAS": "kaspa",
+    # Theta Edge Node rewards (services/depin/theta-edge.yml).
+    "TFUEL": "theta-fuel",
     "ETC": "ethereum-classic",
     # Pearl mined by KRig. Kryptex account balances are credited in BTC.
     "PRL": "pearl-2",

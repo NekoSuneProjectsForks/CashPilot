@@ -325,16 +325,16 @@ Check free space on the filesystem that holds the directory that applies.
 
 ## Supported Services
 
-CashPilot supports **<!-- n:live -->81<!-- /n --> services** that are active or in beta, across six categories:
+CashPilot supports **<!-- n:live -->82<!-- /n --> services** that are active or in beta, across six categories:
 
-- **Bandwidth Sharing** (<!-- n:bandwidth -->21<!-- /n -->): share your internet bandwidth for passive income
+- **Bandwidth Sharing** (<!-- n:bandwidth -->22<!-- /n -->): share your internet bandwidth for passive income
 - **DePIN** (<!-- n:depin -->27<!-- /n -->): decentralized physical infrastructure networks
 - **GPU Compute** (<!-- n:compute -->10<!-- /n -->): rent out your GPU for AI and compute workloads
 - **Storage** (<!-- n:storage -->3<!-- /n -->): share disk space on decentralized storage networks
 - **Mining** (<!-- n:mining -->19<!-- /n -->): deploy a miner or track a pool by payout address ([Mining](mining.md))
 - **Sensors**: stream GNSS correction data from an [onocoy station](guides/onocoy.md)
 
-Of these, **<!-- n:docker -->33<!-- /n -->** can be deployed and managed automatically via Docker. The catalog also tracks <!-- n:tracked -->44<!-- /n --> external services (<!-- n:extension -->30<!-- /n --> browser extensions, apps, or self-managed nodes, <!-- n:gpu -->10<!-- /n --> GPU nodes, <!-- n:mining_pools -->4<!-- /n --> mining pools). CashPilot reads their balances where a collector exists. A further <!-- n:manual_miners -->4<!-- /n --> mining entries link to external setup guides and provider dashboards.
+Of these, **<!-- n:docker -->35<!-- /n -->** can be deployed and managed automatically via Docker. The catalog also tracks <!-- n:tracked -->43<!-- /n --> external services (<!-- n:extension -->29<!-- /n --> browser extensions, apps, or self-managed nodes, <!-- n:gpu -->10<!-- /n --> GPU nodes, <!-- n:mining_pools -->4<!-- /n --> mining pools). CashPilot reads their balances where a collector exists. A further <!-- n:manual_miners -->4<!-- /n --> mining entries link to external setup guides and provider dashboards.
 
 Browse the full catalog in the [Service Guides](guides/index.md) section.
 

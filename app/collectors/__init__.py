@@ -28,6 +28,7 @@ from app.collectors.repocket import RepocketCollector
 from app.collectors.salad import SaladCollector
 from app.collectors.storj import StorjCollector
 from app.collectors.supportxmr import SupportXMRCollector
+from app.collectors.theta_edge import ThetaEdgeCollector
 from app.collectors.traffmonetizer import TraffmonetizerCollector
 from app.collectors.twominers import TwoMinersETCCollector
 from app.collectors.unmineable import UnMineableCollector
@@ -52,6 +53,7 @@ COLLECTOR_MAP: dict[str, type[BaseCollector]] = {
     "bytelixir": BytelixirCollector,
     "salad": SaladCollector,
     "ocean": OceanCollector,
+    "theta-edge": ThetaEdgeCollector,
     "supportxmr": SupportXMRCollector,
     "herominers-kas": HeroMinersKaspaCollector,
     "2miners-etc": TwoMinersETCCollector,
@@ -85,6 +87,8 @@ _COLLECTOR_ARGS: dict[str, list[str]] = {
     "salad": ["auth_cookie"],
     # These pools look up stats by a public payout address.
     "ocean": ["address"],
+    # The Edge Node's own wallet, from its RPC (edgecore.GetStatus).
+    "theta-edge": ["address"],
     "supportxmr": ["address"],
     "herominers-kas": ["address"],
     "2miners-etc": ["address"],

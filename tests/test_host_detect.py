@@ -190,3 +190,51 @@ def test_agent_enrols_once_and_keeps_its_key(tmp_path, monkeypatch):
 def test_agent_reads_the_bundled_catalog():
     rules = host_agent.load_rules()
     assert "grass" in rules and "hivello" in rules
+
+
+def test_shm_size_and_tty_rules():
+    from app import orchestrator
+
+    assert orchestrator.parse_shm_size("2g") == 2 * 1024**3
+    assert orchestrator.parse_shm_size("512m") == 512 * 1024**2
+    for bad in ("5g", "0m", "2gb", 2, None, "lots"):
+        assert orchestrator.parse_shm_size(bad) is None
+    theta = catalog.get_service("theta-edge")
+    assert theta["docker"]["tty"] is True and theta["docker"]["platforms"] == ["linux/amd64"]
+    assert catalog.get_service("wipter")["docker"]["shm_size"] == "2g"
+
+
+def test_theta_is_a_supported_chain_and_tfuel_is_priced():
+    from app import exchange_rates, onchain
+
+    assert onchain.address_looks_valid("theta", "0x16b1cF8999690BC3cCEAe471DC3B870E0a6Dbc3F")
+    assert not onchain.address_looks_valid("theta", "0x123")
+    assert exchange_rates.CRYPTO_IDS["TFUEL"] == "theta-fuel"
+
+
+def test_theta_edge_collector_reads_the_wallet_balance(monkeypatch):
+    import asyncio
+    from decimal import Decimal
+
+    from app import onchain
+    from app.collectors import COLLECTOR_MAP
+    from app.collectors.theta_edge import ThetaEdgeCollector
+
+    assert COLLECTOR_MAP["theta-edge"] is ThetaEdgeCollector
+
+    async def fake_balance(chain, address, client=None):
+        assert chain == "theta"
+        return {"state": onchain.KNOWN, "amount": Decimal("12.5"), "detail": None}
+
+    monkeypatch.setattr(onchain, "balance", fake_balance)
+    result = asyncio.run(ThetaEdgeCollector("0x16b1cF8999690BC3cCEAe471DC3B870E0a6Dbc3F").collect())
+    assert result.error is None and result.balance == 12.5 and result.currency == "TFUEL"
+
+    async def unreachable(chain, address, client=None):
+        return {"state": onchain.UNREACHABLE, "amount": None, "detail": "down"}
+
+    monkeypatch.setattr(onchain, "balance", unreachable)
+    result = asyncio.run(ThetaEdgeCollector("0x16b1cF8999690BC3cCEAe471DC3B870E0a6Dbc3F").collect())
+    assert result.error  # never a silent zero
+    bad = asyncio.run(ThetaEdgeCollector("nope").collect())
+    assert bad.error

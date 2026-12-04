@@ -145,13 +145,14 @@ What a cited con or pro may rest on:
 | <a href="#openloop">OpenLoop</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run OpenLoop: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run OpenLoop: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
 | <a href="#spide">Spide</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Spide: you use the provider&#x27;s own app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.">CashPilot does not run Spide: you use the provider's own app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.</span> | 2026-11-04 |
 | <a href="#streamr">Streamr</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Streamr: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Streamr: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
-| <a href="#theta-edge">Theta Edge Node</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Theta Edge: you use the provider&#x27;s own desktop app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.">CashPilot does not run Theta Edge: you use the provider's own desktop app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.</span> | 2026-11-04 |
 | <a href="#titan">Titan Network</a> | F | 1 of 20 | 8 | <span class="ratings-con" title="Titan&#x27;s own help says a running node does not guarantee earnings: with no task assigned it earns nothing, and rewards are in the TNT token.">Titan's own help says a running node does not guarantee earnings: with no task assigned it earns nothing, and rewards are in the TNT token.</span> | 2026-11-04 |
 | <a href="#toggle">Toggle</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Toggle: you use the provider&#x27;s own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.">CashPilot does not run Toggle: you use the provider's own app or extension, so CashPilot can only detect it with the host agent, not deploy or update it.</span> | 2026-12-04 |
-| <a href="#wipter">Wipter</a> | F | 1 of 20 | 9 | <span class="ratings-con" title="CashPilot does not run Wipter: you use the provider&#x27;s own desktop or phone app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.">CashPilot does not run Wipter: you use the provider's own desktop or phone app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers.</span> | 2026-11-13 |
 | <a href="#castarsdk">CastarSDK</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-12-04 |
+| <a href="#evolving-edge">Evolving Edge</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-12-04 |
 | <a href="#kryptex-tari-randomx">Kryptex Pool (Tari RandomX)</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-12-03 |
 | <a href="#packetsdk">PacketSDK</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-12-04 |
+| <a href="#theta-edge">Theta Edge Node</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-11-04 |
+| <a href="#wipter">Wipter</a> | F | 0 of 20 | 10 | <span class="ratings-con" title="None found">None found</span> | 2026-11-13 |
 
 </div>
 
@@ -2345,33 +2346,6 @@ What a cited con or pro may rest on:
 
 - None found.
 
-<a id="theta-edge"></a>
-
-### Theta Edge Node
-
-**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-11-04. Setup guide: [Theta Edge Node](guides/theta-edge.md).
-
-| Criterion | Verdict | Note |
-|---|---|---|
-| Payout record | Unknown | We found no pattern of reports either way. |
-| Payout terms | Unknown | Elite edge nodes need at least 10,000 TFUEL staked; we did not find the full payout terms. |
-| Account safety | Unknown | No reports found. |
-| Fit with how CashPilot runs it | Fair | Own desktop app, CashPilot cannot deploy or update it |
-| Traffic transparency | Unknown | Not documented on pages we read. |
-| Privacy | Unknown | Not reviewed. |
-| Identity checks | Unknown | Not documented. |
-| Support | Unknown | No pattern found. |
-| Earnings realism | Unknown | The only estimate we found is one forum post, below our user-reports threshold, and Theta's own pages give no per-node figure. |
-| Longevity | Unknown | Not checked on a primary source. |
-
-**Cons**
-
-- CashPilot does not run Theta Edge: you use the provider's own desktop app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers. [Source](https://github.com/GeiserX/CashPilot/blob/main/services/depin/theta-edge.yml), checked 2026-11-04.
-
-**Pros**
-
-- None found.
-
 <a id="titan"></a>
 
 ### Titan Network
@@ -2427,33 +2401,6 @@ What a cited con or pro may rest on:
 
 - None found.
 
-<a id="wipter"></a>
-
-### Wipter
-
-**Grade F**, 1 of 20 points, 9 of 10 criteria unchecked, reviewed 2026-11-13. Setup guide: [Wipter](guides/wipter.md).
-
-| Criterion | Verdict | Note |
-|---|---|---|
-| Payout record | Unknown | We have not cashed out yet and did not review user reports. |
-| Payout terms | Unknown | The $20 minimum and the methods are not checked against Wipter's own terms. |
-| Account safety | Unknown | Not checked. |
-| Fit with how CashPilot runs it | Fair | Own desktop and phone app, CashPilot cannot deploy or update it |
-| Traffic transparency | Unknown | Not checked. |
-| Privacy | Unknown | The client is closed source; we did not review its privacy policy. |
-| Identity checks | Unknown | Not checked; we have not cashed out yet. |
-| Support | Unknown | No ticket of our own and no reports checked. |
-| Earnings realism | Unknown | The up to $1/GB claim is not checked against real earnings. |
-| Longevity | Unknown | The operating company is not checked on a primary source. |
-
-**Cons**
-
-- CashPilot does not run Wipter: you use the provider's own desktop or phone app, so CashPilot cannot deploy or update it for you. Its terms were not checked for containers. [Source](https://github.com/GeiserX/CashPilot/blob/main/services/depin/wipter.yml), checked 2026-11-13.
-
-**Pros**
-
-- None found.
-
 <a id="castarsdk"></a>
 
 ### CastarSDK
@@ -2466,6 +2413,33 @@ What a cited con or pro may rest on:
 | Payout terms | Unknown | Terms not reviewed yet. |
 | Account safety | Unknown | No reports checked either way. |
 | Fit with how CashPilot runs it | Unknown | Runs through a third-party image; the provider's terms were not checked for containers. |
+| Traffic transparency | Unknown | Not reviewed. |
+| Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
+| Identity checks | Unknown | Not documented on the pages we read. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | Not measured. |
+| Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- None found.
+
+**Pros**
+
+- None found.
+
+<a id="evolving-edge"></a>
+
+### Evolving Edge
+
+**Grade F**, 0 of 20 points, 10 of 10 criteria unchecked, reviewed 2026-12-04. Setup guide: [Evolving Edge](guides/evolving-edge.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | Added from the Windows/extension detection work; no payout of our own and no independent payout reports checked yet. |
+| Payout terms | Unknown | Terms not reviewed yet. |
+| Account safety | Unknown | No reports checked either way. |
+| Fit with how CashPilot runs it | Unknown | Official image, run from the provider's own compose file; CashPilot tracks it but does not deploy it. |
 | Traffic transparency | Unknown | Not reviewed. |
 | Privacy | Unknown | Closed-source client; privacy policy not reviewed. |
 | Identity checks | Unknown | Not documented on the pages we read. |
@@ -2526,6 +2500,60 @@ What a cited con or pro may rest on:
 | Support | Unknown | No pattern found. |
 | Earnings realism | Unknown | Not measured. |
 | Longevity | Unknown | Not checked. |
+
+**Cons**
+
+- None found.
+
+**Pros**
+
+- None found.
+
+<a id="theta-edge"></a>
+
+### Theta Edge Node
+
+**Grade F**, 0 of 20 points, 10 of 10 criteria unchecked, reviewed 2026-11-04. Setup guide: [Theta Edge Node](guides/theta-edge.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | We found no pattern of reports either way. |
+| Payout terms | Unknown | Elite edge nodes need at least 10,000 TFUEL staked; we did not find the full payout terms. |
+| Account safety | Unknown | No reports found. |
+| Fit with how CashPilot runs it | Unknown | Theta Labs publishes this Docker image itself; we did not find terms about running it in a container. |
+| Traffic transparency | Unknown | Not documented on pages we read. |
+| Privacy | Unknown | Not reviewed. |
+| Identity checks | Unknown | Not documented. |
+| Support | Unknown | No pattern found. |
+| Earnings realism | Unknown | The only estimate we found is one forum post, below our user-reports threshold, and Theta's own pages give no per-node figure. |
+| Longevity | Unknown | Not checked on a primary source. |
+
+**Cons**
+
+- None found.
+
+**Pros**
+
+- None found.
+
+<a id="wipter"></a>
+
+### Wipter
+
+**Grade F**, 0 of 20 points, 10 of 10 criteria unchecked, reviewed 2026-11-13. Setup guide: [Wipter](guides/wipter.md).
+
+| Criterion | Verdict | Note |
+|---|---|---|
+| Payout record | Unknown | We have not cashed out yet and did not review user reports. |
+| Payout terms | Unknown | The $20 minimum and the methods are not checked against Wipter's own terms. |
+| Account safety | Unknown | Not checked. |
+| Fit with how CashPilot runs it | Unknown | Runs through a third-party image of the desktop app; Wipter's terms were not checked for containers. |
+| Traffic transparency | Unknown | Not checked. |
+| Privacy | Unknown | The client is closed source; we did not review its privacy policy. |
+| Identity checks | Unknown | Not checked; we have not cashed out yet. |
+| Support | Unknown | No ticket of our own and no reports checked. |
+| Earnings realism | Unknown | The up to $1/GB claim is not checked against real earnings. |
+| Longevity | Unknown | The operating company is not checked on a primary source. |
 
 **Cons**
 

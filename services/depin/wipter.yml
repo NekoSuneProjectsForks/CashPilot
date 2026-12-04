@@ -18,9 +18,24 @@ referral:
     referee: "$5 sign-up bonus"
 
 docker:
-  image: ""
-  platforms: []
-  env: []
+  # Community image (techroy23/docker-wipter) that runs the Wipter desktop app
+  # on a virtual display and signs in with your account. Not made by Wipter.
+  image: "techroy23/docker-wipter:latest@sha256:efa06d779bf9a2d58edef0fc471d200de2ba8b7d08989c09eb9379acd48b1124"
+  official: false
+  platforms: [linux/amd64, linux/arm64]
+  # Electron app: Docker's 64 MB /dev/shm crashes it.
+  shm_size: "2g"
+  env:
+    - key: WIPTER_EMAIL
+      label: "Wipter email"
+      required: true
+      secret: false
+      description: "The email of your Wipter account."
+    - key: WIPTER_PASSWORD
+      label: "Wipter password"
+      required: true
+      secret: true
+      description: "Your Wipter password. The image types it into the app's login window."
   ports: []
   volumes: []
   command: ""
@@ -59,7 +74,7 @@ cashout:
     only in USDT on BNB Smart Chain (BEP20), to the wallet you set in the app's
     Payments section; there is no PayPal option.
 
-platforms: [windows, macos, linux, android]
+platforms: [docker, windows, macos, linux, android]
 
 collector:
   type: manual
@@ -80,7 +95,7 @@ rating:
     payout_record: unknown
     payout_terms: unknown
     account_safety: unknown
-    terms_fit: fair
+    terms_fit: unknown
     traffic_transparency: unknown
     privacy: unknown
     identity_checks: unknown
@@ -91,20 +106,13 @@ rating:
     payout_record: We have not cashed out yet and did not review user reports.
     payout_terms: The $20 minimum and the methods are not checked against Wipter's own terms.
     account_safety: Not checked.
-    terms_fit: Own desktop and phone app, CashPilot cannot deploy or update it
+    terms_fit: Runs through a third-party image of the desktop app; Wipter's terms were not checked for containers.
     traffic_transparency: Not checked.
     privacy: The client is closed source; we did not review its privacy policy.
     identity_checks: Not checked; we have not cashed out yet.
     support: No ticket of our own and no reports checked.
     earnings_realism: The up to $1/GB claim is not checked against real earnings.
     longevity: The operating company is not checked on a primary source.
-  cons:
-  - text: 'CashPilot does not run Wipter: you use the provider''s own desktop or phone app, so CashPilot
-      cannot deploy or update it for you. Its terms were not checked for containers.'
-    criterion: terms_fit
-    kind: our_experience
-    source: https://github.com/GeiserX/CashPilot/blob/main/services/depin/wipter.yml
-    checked_on: "2026-11-13"
 
 # Where the provider's own app or extension shows up on a computer
 # (app/host_detect.py, reported by the host agent and CASHPILOT_HOST_DETECT).

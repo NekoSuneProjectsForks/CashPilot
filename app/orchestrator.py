@@ -1940,6 +1940,13 @@ def deploy_raw(
         # The container keeps the catalog's grace for every stop, not only the
         # ones this worker sends with an explicit timeout.
         stop_timeout=_get_stop_timeout(slug),
+        # A terminal and open stdin, for an image that waits on one (Theta's
+        # edge launcher). From the worker's own catalog, never the request.
+        tty=_get_tty(slug),
+        stdin_open=_get_tty(slug),
+        # Shared memory for an Electron or browser client; Docker's 64 MB
+        # default crashes them. From the worker's own catalog, capped.
+        shm_size=_get_shm_size(slug),
         labels=all_labels,
         hostname=None if joined else (hostname or name),
         # A container inside another's namespace is never started by Docker on
@@ -3033,6 +3040,42 @@ def _get_entrypoint(slug: str) -> list[str] | None:
     if isinstance(raw, list) and raw and all(isinstance(part, str) for part in raw):
         return list(raw)
     return None
+
+
+#: The largest docker.shm_size a catalog entry may ask for.
+SHM_SIZE_MAX = 4 * 1024**3
+_SHM_SIZE_RE = re.compile(r"^([0-9]+)([kmg])$")
+
+
+def parse_shm_size(raw: object) -> int | None:
+    """Bytes for a catalog ``docker.shm_size`` such as "512m" or "2g", or None.
+
+    None for anything absent, malformed, zero or over SHM_SIZE_MAX: Docker's
+    default then applies, so a bad entry can never ask for the host's RAM.
+    """
+    if not isinstance(raw, str):
+        return None
+    match = _SHM_SIZE_RE.fullmatch(raw.strip().lower())
+    if not match:
+        return None
+    size = int(match.group(1)) * {"k": 1024, "m": 1024**2, "g": 1024**3}[match.group(2)]
+    return size if 0 < size <= SHM_SIZE_MAX else None
+
+
+def _catalog_docker(slug: str) -> dict[str, Any]:
+    svc = get_service(slug) if get_service else None
+    docker_conf = (svc or {}).get("docker")
+    return docker_conf if isinstance(docker_conf, dict) else {}
+
+
+def _get_tty(slug: str) -> bool:
+    """Whether the catalog gives this service a terminal (docker.tty: true)."""
+    return _catalog_docker(slug).get("tty") is True
+
+
+def _get_shm_size(slug: str) -> int | None:
+    """The catalog's docker.shm_size in bytes, or None for Docker's default."""
+    return parse_shm_size(_catalog_docker(slug).get("shm_size"))
 
 
 def _get_stop_timeout(slug: str) -> int:

@@ -251,6 +251,12 @@
 #     a file instead of Docker's container config (app/secret_env.py). Set it to
 #     false for an image that reads a secret anywhere the entrypoint shim cannot
 #     reach, such as a HEALTHCHECK that uses the variable.
+#   tty: false (optional) give the container a terminal and an open stdin
+#     (docker run -it), for an image that waits on one, such as Theta's edge
+#     launcher. Read by the worker from its own catalog, never from a request.
+#   shm_size: "2g" (optional) /dev/shm for an Electron or browser client, which
+#     crash on Docker's 64 MB default. <number><k|m|g>, at most 4g. Read by the
+#     worker from its own catalog.
 #   setup: "" (optional, one-time setup instructions/commands to run before first deploy)
 
 # disclosure: (optional but strongly encouraged) what this service does with the

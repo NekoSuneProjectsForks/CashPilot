@@ -35,7 +35,19 @@ SERVICES_DIR = Path(__file__).resolve().parent.parent / "services"
 _services: list[dict[str, Any]] = []
 _by_slug: dict[str, dict[str, Any]] = {}
 
+
 # Fields every service YAML must contain
+def _parse_shm_size(raw: object) -> int | None:
+    """The same rule as orchestrator.parse_shm_size, without importing Docker here."""
+    if not isinstance(raw, str):
+        return None
+    match = re.fullmatch(r"([0-9]+)([kmg])", raw.strip().lower())
+    if not match:
+        return None
+    size = int(match.group(1)) * {"k": 1024, "m": 1024**2, "g": 1024**3}[match.group(2)]
+    return size if 0 < size <= 4 * 1024**3 else None
+
+
 _REQUIRED_FIELDS = {"name", "slug", "category", "status", "description", "docker"}
 
 
@@ -381,6 +393,13 @@ def _validate(data: dict[str, Any], path: Path) -> list[str]:
         errors.append(f"{path.name}: disclosure must be a mapping, not {type(disclosure).__name__}")
 
     errors.extend(_validate_incidents(data, path.name))
+
+    docker_conf = data.get("docker")
+    if isinstance(docker_conf, dict):
+        if "tty" in docker_conf and not isinstance(docker_conf["tty"], bool):
+            errors.append(f"{path.name}: docker.tty must be a boolean")
+        if "shm_size" in docker_conf and _parse_shm_size(docker_conf["shm_size"]) is None:
+            errors.append(f"{path.name}: docker.shm_size must look like 512m or 2g, at most 4g")
 
     # Where the provider's own app or browser extension shows up on a computer
     # (app/host_detect.py). A bad block drops the service like any other error.
