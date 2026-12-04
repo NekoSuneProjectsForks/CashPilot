@@ -21,6 +21,7 @@ permissions:
 
 jobs:
   analysis:
+    if: github.repository == 'GeiserX/CashPilot'
     runs-on: ubuntu-latest
     permissions:
       contents: read

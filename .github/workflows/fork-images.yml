@@ -27,7 +27,7 @@ name: Fork images
 
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "build/**"]
     paths:
       - "app/**"
       - "services/**"

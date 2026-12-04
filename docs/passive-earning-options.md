@@ -62,6 +62,41 @@ services:
    define a 10 NKN minimum registration fee at current block heights.
    Check registration options and the current fee before funding the node.
 
+## GPU rentals and desktop earning apps
+
+| Option | Where it runs | What determines earnings |
+| --- | --- | --- |
+| Salad | Windows 10/11. Container work depends on an eligible GPU, virtualization/WSL, at least 16 GB RAM, and 70 GB free on C:. | PayPal and other redemption options. The published rates are for time actually working. Use the [GPU rate table](https://support.salad.com/faq/compatibility/compatible-gpus-and-earning-rates/) and [job requirements](https://support.salad.com/faq/jobs/how-do-i-get-container-jobs/). |
+| Vast.ai | Dedicated Ubuntu host with compatible hardware, SSD, public IPv4 and forwarded ports. | Rental utilization and the price you set; the official setup lists 500 Mbps up and down among its host requirements. [Provider setup](https://cloud.vast.ai/host/setup/) |
+| Clore.ai | Linux hosting software and supported NVIDIA GPUs. | Paid compute depends on rentals and host terms. Confirm the model, drivers and withdrawal options before installing. [Host setup](https://docs.clore.ai/for-hosts/installing-clore-hosting/installing-clore-hosting-software) |
+| Golem | Linux x86-64 with virtualization available to the provider. | GLM for rented compute time. Useful for checking CPU workload demand separately from mining. [Provider setup](https://docs.golem.network/docs/golem/overview/provider) |
+| Gridcoin | BOINC and the Gridcoin client on a supported desktop or Linux host. | GRC for eligible research credits. Run a project on the approved list and check the current reward and staking paths. [Gridcoin setup](https://gridcoin.us/guides/pool.htm) |
+
+Salad's table dated 24 November 2026 lists **$0.056–$0.124 per job hour**
+for an RTX 5060 Ti 16 GB and **$0.128–$0.352 per job hour** for an RTX 4090.
+A GTX 980 Ti 6 GB has no verified container rate in that table. Compare
+uptime, job hours and electricity before using the rates to price an upgrade.
+See [how Salad calculates earnings](https://support.salad.com/faq/jobs/how-much-can-i-earn-with-salad/).
+
+## CPU and GPU mining
+
+| Coin or service | Hardware and platform | Setup |
+| --- | --- | --- |
+| Monero (XMR) | CPU RandomX on Windows or Linux; CashPilot also has an XMRig Docker service. | [Monero mining](https://web.getmonero.org/get-started/mining/) · [XMRig](https://xmrig.com/docs/miner) · [CashPilot setup](guides/xmrig.md) |
+| Tari (XTM) | Check CPU RandomX and GPU pool options separately. Tari Universe is a desktop option, and the CashPilot catalog includes pool entries. | [Official downloads](https://tari.com/downloads) · [Kryptex pool listings](https://pool.kryptex.com/en) |
+| Ravencoin (RVN) | GPU KAWPOW on Windows or Linux with a compatible miner. Check free VRAM for the current DAG before testing an older GPU. | [Project pool list](https://ravencoin.org/pools/) · [CashPilot guide](guides/kryptex-ravencoin.md) |
+| Ergo (ERG) | GPU Autolykos. Compare accepted shares and wall power with KAWPOW on the same GPU. | [Ergo project](https://ergoplatform.org/en/get-erg/) · [Windows and Linux pool steps](https://pool.kryptex.com/en/erg) |
+| Kryptex Pool | Use a compatible miner under Windows or Linux, or an existing CashPilot pool recipe. | Compare each coin's payout threshold and wallet/account options. [Pool listings](https://pool.kryptex.com/en) |
+| NiceHash | Windows miner, Linux-based NiceHash OS, or a supported miner pointed at its marketplace. | Pays BTC for sold hashrate. Check regional availability and identity verification before mining. [CPU/GPU options](https://www.nicehash.com/cpu-gpu-mining) · [KYC rules](https://www.nicehash.com/support/general-help/kyc/what-is-kyc) |
+
+Use the **extra power drawn at the wall** if the machine would already be
+on, or the full measured draw if mining is what keeps it on. For example,
+100 W extra at £0.25/kWh costs **£0.60/day**, and 200 W costs **£1.20/day**.
+These are example costs. Multiply your measured kW by run hours and your
+own tariff, then subtract it from withdrawable earnings after fees.
+For the Pi, use native ARM64 builds where supplied and compare CPU mining
+against the same device's storage or bandwidth earnings.
+
 ## Masternodes, compute and sensors
 
 | Option | Requirements | Operator reference |
@@ -69,6 +104,7 @@ services:
 | Dash masternode | 1,000 DASH collateral for a standard masternode. | [Setup](https://docs.dash.org/en/stable/docs/user/masternodes/setup.html) · [Core releases](https://github.com/dashpay/dash/releases) |
 | Firo masternode | 1,000 FIRO collateral. Use the current Core release. | [Masternode FAQ](https://firo.org/about/faq/index.html) · [Core releases](https://github.com/firoorg/firo/releases) |
 | PIVX masternode | 10,000 PIV collateral and a Linux node controlled from a separate wallet. | [Setup](https://docs.pivx.org/masternodes/masternodes) · [Chain explorer](https://explorer.duddino.com/) |
+| Syscoin Sentry Node | 100,000 SYS collateral. Check current Syscoin Core and Sentry Node requirements. | [Project network](https://syscoin.org/) · [Official operator installer](https://github.com/syscoin/Masternode-Install-Script) |
 | Flux Cumulus | 1,000 FLUX collateral, four CPU threads, 8 GB RAM and 220 GB SSD/NVMe at the base tier. | [Flux node tiers](https://web.app.runonflux.io/nodes) |
 | Pocket Network supplier | Official docs list a 59,500 POKT minimum supplier stake. Payment depends on serving and proving valid relays. | [Tokenomics](https://docs.pocket.network/token/tokenomics/) · [Supplier rewards](https://docs.pocket.network/node-operators/rewards-economics/) |
 | Livepeer orchestrator | Linux and a supported NVIDIA GPU. Transcoding requires enough stake to enter the active set. AI has additional CUDA and container requirements. | [Operator requirements](https://livepeer.org/compute) · [Live activity](https://explorer.livepeer.org/orchestrators) |

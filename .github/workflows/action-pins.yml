@@ -18,11 +18,6 @@ on:
     paths:
       - ".github/workflows/**"
       - ".github/actions/**"
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/**"
-      - ".github/actions/**"
   # A tag can be deleted or moved AFTER a pin is merged, so the audit is worth
   # repeating on a schedule and not only at review time.
   schedule:

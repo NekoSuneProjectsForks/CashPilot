@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     # Skip unrelated refs without starting a runner. Actions compares this
     # expression case-insensitively, so the shell step also checks the ref.
-    if: github.ref == 'refs/heads/main'
+    if: github.repository == 'GeiserX/CashPilot' && github.ref == 'refs/heads/main'
     outputs:
       any: ${{ steps.diff.outputs.any }}
       resume_tag: ${{ steps.diff.outputs.resume_tag }}
